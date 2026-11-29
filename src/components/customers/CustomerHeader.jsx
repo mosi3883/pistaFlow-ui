@@ -3,8 +3,7 @@ import Modal from '../../ui/Modal';
 import Button from '../../ui/Button';
 import CustomerForm from './CustomerForm';
 
-function CustomerHeader({ addCustomer, updateCustomer }) {
-  console.log(updateCustomer);
+function CustomerHeader({ addCustomer }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   function handleClose() {
     setIsModalOpen(false);
@@ -20,7 +19,7 @@ function CustomerHeader({ addCustomer, updateCustomer }) {
       </Button>
       <Modal isOpen={isModalOpen} handleClose={handleClose} className='max-w-md'>
         <h3 className='mb-4 font-semibold text-heading'>افزودن مشتری</h3>
-        <CustomerForm handleClose={handleClose} addCustomer={addCustomer} updateCustomer={updateCustomer} />
+        <CustomerForm handleClose={handleClose} onCreate={addCustomer} />
       </Modal>
     </header>
   );

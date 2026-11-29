@@ -4,8 +4,7 @@ import Modal from '../../ui/Modal';
 
 import CustomerForm from './CustomerForm';
 
-function CustomerTable({ search, customers }) {
-  console.log(search);
+function CustomerTable({ search, customers, onUpdate, onDelete }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const displayedCustomers = customers.filter(function (customer) {
@@ -15,10 +14,15 @@ function CustomerTable({ search, customers }) {
       .map((i) => customer.name.includes(i))
       .every(Boolean);
   });
+  console.log('display', displayedCustomers);
   const [customer, setCustomer] = useState({});
   function handleEdit(id) {
     setCustomer(customers.find((c) => c.id === id));
     setIsModalOpen(true);
+  }
+
+  function handleDelete(id) {
+    onDelete(id);
   }
 
   function handleClose() {
@@ -50,7 +54,7 @@ function CustomerTable({ search, customers }) {
                   <button className='p-2 cursor-pointer' onClick={() => handleEdit(customer.id)}>
                     <LuPencil size={20} />
                   </button>
-                  <button className='p-2 cursor-pointer'>
+                  <button className='p-2 cursor-pointer' onClick={() => handleDelete(customer.id)}>
                     <LuTrash2 size={20} className='text-red-700 hover:text-red-500 transition-colors duration-150' />
                   </button>
                 </div>
@@ -60,7 +64,7 @@ function CustomerTable({ search, customers }) {
         </tbody>
       </table>
       <Modal isOpen={isModalOpen} handleClose={handleClose} className='max-w-md'>
-        <CustomerForm editMode customer={customer} handleClose={handleClose} />
+        <CustomerForm editMode customer={customer} handleClose={handleClose} onUpdate={onUpdate} />
       </Modal>
     </>
   );
