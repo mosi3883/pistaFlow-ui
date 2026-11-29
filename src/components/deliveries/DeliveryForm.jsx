@@ -53,7 +53,9 @@ function DeliveryForm({ editMode = false }) {
           <div className='flex flex-col gap-2 w-1/4'>
             <label htmlFor='code' className='flex items-center gap-0.5 font-semibold text-base'>
               <LuHash size={18} />
-              <span>کد(شماره محموله)</span>
+              <span>
+                کد <span className='text-xs'>(شماره محموله)</span>
+              </span>
               {errors.code ? <span className='text-red-600 text-xs'>({errors.code?.message})</span> : ''}
             </label>
 

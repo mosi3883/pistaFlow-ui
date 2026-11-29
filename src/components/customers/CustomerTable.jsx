@@ -22,7 +22,8 @@ function CustomerTable({ search, customers, onUpdate, onDelete }) {
   }
 
   function handleDelete(id) {
-    onDelete(id);
+    //? needs toast conform
+    confirm('delete?') ? onDelete(id) : '';
   }
 
   function handleClose() {

@@ -1,6 +1,6 @@
 import { useForm } from 'react-hook-form';
 import Button from '../../ui/Button';
-import { toast } from 'react-toastify';
+import { Slide, toast } from 'react-toastify';
 
 function CustomerForm({ handleClose, editMode = false, customer = {}, onCreate, onUpdate }) {
   const {
@@ -12,7 +12,11 @@ function CustomerForm({ handleClose, editMode = false, customer = {}, onCreate, 
     if (editMode) {
       onUpdate(customer.id, data);
       // onsuccess show 'کاربر با موفقیت بروز شد'
-      toast.success('کاربر با موفقیت بروز شد');
+      toast.success('کاربر با موفقیت بروز شد', {
+        transition: Slide,
+        autoClose: 2500,
+        position: 'top-center',
+      });
       // on success close the modal
       handleClose();
       // on error show 'خطا در ویرایش کاربر'
@@ -20,7 +24,11 @@ function CustomerForm({ handleClose, editMode = false, customer = {}, onCreate, 
     } else {
       onCreate(data);
       // onsuccess show 'کاربر با موفقیت اضافه شد'
-      toast.success('کاربر با موفقیت اضافه شد');
+      toast.success('کاربر با موفقیت اضافه شد', {
+        transition: Slide,
+        autoClose: 2500,
+        position: 'top-center',
+      });
       // on success close the modal
       handleClose();
       // on error show 'خطا در ساخت کاربر'
