@@ -2,7 +2,7 @@ import { useState } from 'react';
 import CustomerHeader from '../components/customers/CustomerHeader';
 import CustomerSearch from '../components/customers/CustomerSearch';
 import CustomerTable from '../components/customers/CustomerTable';
-let initCustomers = [
+const initCustomers = [
   { id: 1, name: 'محمد احمدی', phone: '09123658701' },
   { id: 2, name: 'علی رضایی', phone: '09123658702' },
   { id: 3, name: 'حسین محمدی', phone: '09123658703' },
@@ -56,11 +56,14 @@ let initCustomers = [
 ];
 function Customers() {
   const [customers, setCustomers] = useState(initCustomers);
-  console.log('customers', customers);
   const [search, setSearch] = useState('');
   function addCustomer(customer) {
-    const AllIds = customers.map((customer) => customer.id);
-    setCustomers((customers) => [...customers, { id: Math.max(...AllIds) + 1, ...customer }]);
+    setCustomers((prevCustomers) => {
+      const nextId = Math.max(0, ...prevCustomers.map((c) => c.id + 1));
+      return [...prevCustomers, { id: nextId, ...customer }];
+    });
+    // const AllIds = customers.map((customer) => customer.id);
+    // setCustomers((customers) => [...customers, { id: Math.max(...AllIds) + 1, ...customer }]);
   }
   function updateCustomer(id, customer) {
     setCustomers((customers) => customers.map((c) => (c.id !== id ? c : { ...c, ...customer })));

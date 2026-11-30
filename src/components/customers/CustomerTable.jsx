@@ -3,6 +3,7 @@ import { LuPencil, LuTrash2 } from 'react-icons/lu';
 import Modal from '../../ui/Modal';
 
 import CustomerForm from './CustomerForm';
+import NoCustomer from './NoCustomer';
 
 function CustomerTable({ customers, onUpdate, onDelete }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -20,6 +21,9 @@ function CustomerTable({ customers, onUpdate, onDelete }) {
 
   function handleClose() {
     setIsModalOpen(false);
+  }
+  if (customers.length === 0) {
+    return <NoCustomer />;
   }
 
   return (
