@@ -16,14 +16,14 @@ function CustomerTable({ customers, onUpdate, onDelete }) {
 
   function handleDelete(id) {
     //? needs toast conform
-    confirm('delete?') ? onDelete(id) : '';
+    confirm('آیا مشتری حذف شود؟') ? onDelete(id) : '';
   }
 
   function handleClose() {
     setIsModalOpen(false);
   }
   if (customers.length === 0) {
-    return <NoCustomer />;
+    return <NoCustomer message='کاربری وجود ندارد' />;
   }
 
   return (

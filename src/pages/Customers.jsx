@@ -59,11 +59,10 @@ function Customers() {
   const [search, setSearch] = useState('');
   function addCustomer(customer) {
     setCustomers((prevCustomers) => {
-      const nextId = Math.max(0, ...prevCustomers.map((c) => c.id + 1));
-      return [...prevCustomers, { id: nextId, ...customer }];
+      const nextId = Math.max(0, ...prevCustomers.map((c) => c.id)) + 1;
+
+      return [...prevCustomers, { ...customer, id: nextId }];
     });
-    // const AllIds = customers.map((customer) => customer.id);
-    // setCustomers((customers) => [...customers, { id: Math.max(...AllIds) + 1, ...customer }]);
   }
   function updateCustomer(id, customer) {
     setCustomers((customers) => customers.map((c) => (c.id !== id ? c : { ...c, ...customer })));
@@ -83,7 +82,7 @@ function Customers() {
 
   return (
     <>
-      <CustomerHeader addCustomer={addCustomer} updateCustomer={updateCustomer} />
+      <CustomerHeader addCustomer={addCustomer} />
       <div className='bg-white  border border-border rounded-xl  overflow-hidden'>
         <div className='flex justify-between items-center p-5 border-slate-100 border-b'>
           <h3 className='font-semibold text-heading'>لیست مشتریان</h3>
