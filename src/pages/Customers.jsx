@@ -56,28 +56,39 @@ let initCustomers = [
 ];
 function Customers() {
   const [customers, setCustomers] = useState(initCustomers);
+  console.log('customers', customers);
   const [search, setSearch] = useState('');
   function addCustomer(customer) {
-    setCustomers((customers) => [...customers, { id: customers.length + 1, ...customer }]);
+    const AllIds = customers.map((customer) => customer.id);
+    setCustomers((customers) => [...customers, { id: Math.max(...AllIds) + 1, ...customer }]);
   }
   function updateCustomer(id, customer) {
-    setCustomers((customers) => customers.map((c) => (c.id !== id ? c : customer)));
+    setCustomers((customers) => customers.map((c) => (c.id !== id ? c : { ...c, ...customer })));
   }
 
   function deleteCustomer(id) {
     setCustomers((customers) => customers.filter((customer) => customer.id !== id));
   }
+
+  const displayedCustomers = customers.filter(function (customer) {
+    return search
+      .trim()
+      .split(/\s+/)
+      .map((i) => customer.name.includes(i) || customer.phone.includes(i))
+      .every(Boolean);
+  });
+
   return (
     <>
       <CustomerHeader addCustomer={addCustomer} updateCustomer={updateCustomer} />
       <div className='bg-white  border border-border rounded-xl  overflow-hidden'>
         <div className='flex justify-between items-center p-5 border-slate-100 border-b'>
           <h3 className='font-semibold text-heading'>لیست مشتریان</h3>
-          <span className='text-muted text-sm'>۱۸۶ مشتری</span>
+          <span className='text-muted text-sm'>{displayedCustomers.length} مشتری</span>
         </div>
         <CustomerSearch onSearch={setSearch} />
 
-        <CustomerTable search={search} customers={customers} onUpdate={updateCustomer} onDelete={deleteCustomer} />
+        <CustomerTable customers={displayedCustomers} onUpdate={updateCustomer} onDelete={deleteCustomer} />
       </div>
     </>
   );

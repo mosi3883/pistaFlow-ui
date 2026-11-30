@@ -4,17 +4,9 @@ import Modal from '../../ui/Modal';
 
 import CustomerForm from './CustomerForm';
 
-function CustomerTable({ search, customers, onUpdate, onDelete }) {
+function CustomerTable({ customers, onUpdate, onDelete }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const displayedCustomers = customers.filter(function (customer) {
-    return search
-      .trim()
-      .split(/\s+/)
-      .map((i) => customer.name.includes(i))
-      .every(Boolean);
-  });
-  console.log('display', displayedCustomers);
   const [customer, setCustomer] = useState({});
   function handleEdit(id) {
     setCustomer(customers.find((c) => c.id === id));
@@ -41,7 +33,7 @@ function CustomerTable({ search, customers, onUpdate, onDelete }) {
           </tr>
         </thead>
         <tbody>
-          {displayedCustomers.map((customer) => (
+          {customers.map((customer) => (
             <tr
               className='hover:bg-slate-50 border-border/30 border-b transition-colors duration-150'
               key={customer.id}
