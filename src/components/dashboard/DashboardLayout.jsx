@@ -12,23 +12,27 @@ import DailyDeliveryWeightChart from './DailyDeliveryWeightChart';
 import DeliveryTable from '../deliveries/DeliveryTable';
 
 import {
-  customerNetWeightTotals,
   getTodayWeightChangePercent,
-  totalSeasonNetWeight,
   todayDate,
   todayDateString,
   getTotalNetWeightByDate,
   yesterdayDateString,
   yesterdayDate,
+  getCustomerNetWeightTotals,
+  getTotalSeasonNetWeight,
 } from '../../utils/utilities';
 function DashboardLayout() {
-  const todayNetWeight = getTotalNetWeightByDate(todayDateString);
-  const yesterdayNetWeight = getTotalNetWeightByDate(yesterdayDateString);
+  const deliveries = [];
+  const customerNetWeightTotals = getCustomerNetWeightTotals(deliveries);
+  console.log('customerNetWeightTotals', customerNetWeightTotals);
+  const totalSeasonNetWeight = getTotalSeasonNetWeight(deliveries);
+  const todayNetWeight = getTotalNetWeightByDate(deliveries, todayDateString);
+  const yesterdayNetWeight = getTotalNetWeightByDate(deliveries, yesterdayDateString);
   const topFiveCustomersByNetWeight = customerNetWeightTotals
     .slice()
     .sort((a, b) => b.totalSeasonNetWeight - a.totalSeasonNetWeight)
     .slice(0, 5);
-  const todayWeightChangePercent = getTodayWeightChangePercent();
+  const todayWeightChangePercent = getTodayWeightChangePercent(deliveries);
   return (
     <>
       {/* INFO BOXES */}
@@ -147,7 +151,7 @@ function DashboardLayout() {
           </div>
         </div>
         <div>
-          <DeliveryTable showLatest />
+          <DeliveryTable deliveries={deliveries} showLatest />
         </div>
       </div>
     </>
