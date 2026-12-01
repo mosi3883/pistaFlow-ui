@@ -1,4 +1,16 @@
-function Button({ children, className = '', variant = 'primary', size = 'md', type = 'button', onClick, ...props }) {
+import { Link } from 'react-router';
+
+function Button({
+  children,
+  className = '',
+  variant = 'primary',
+  size = 'md',
+  type = 'button',
+  onClick,
+  model,
+  to,
+  ...props
+}) {
   const variants = {
     primary: 'bg-primary hover:bg-sidebar text-white',
     secondary: 'bg-muted hover:bg-slate-800 text-white',
@@ -7,6 +19,18 @@ function Button({ children, className = '', variant = 'primary', size = 'md', ty
     sm: 'h-8 px-2 rounded-md text-sm',
     md: 'h-10 px-4 rounded-lg text-sm',
   };
+  if (model === 'link') {
+    return (
+      <Link
+        to={to}
+        type={type}
+        className={`flex justify-center items-center transition-colors duration-150 cursor-pointer ${variants[variant]} ${sizes[size]} ${className}`}
+        {...props}
+      >
+        {children}
+      </Link>
+    );
+  }
   return (
     <button
       onClick={onClick}

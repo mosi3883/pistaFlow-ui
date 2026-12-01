@@ -1,7 +1,6 @@
 import { LuPencil, LuTrash2 } from 'react-icons/lu';
 
-import deliveries from './entries';
-function DeliveryTable({ showLatest = false }) {
+function DeliveryTable({ deliveries, showLatest = false }) {
   let displayedDeliveries = showLatest
     ? deliveries
         .slice()
