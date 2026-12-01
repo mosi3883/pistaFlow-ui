@@ -24,7 +24,6 @@ export function getTotalSeasonNetWeight(deliveries) {
 
 // gets date strings and returns sum of weights in that date
 export function getTotalNetWeightByDate(deliveries, dateString) {
-  console.log('del', deliveries);
   return getDeliveriesByDate(deliveries, dateString).reduce((total, delivery) => total + (delivery.netWeight ?? 0), 0);
 }
 export function getCustomerNetWeightTotals(deliveries) {

@@ -6,8 +6,10 @@ import persian from 'react-date-object/calendars/persian';
 import persian_fa from 'react-date-object/locales/persian_fa';
 import 'react-multi-date-picker/styles/colors/green.css';
 import { useState } from 'react';
+import { useDeliveries } from '../../contexts/DeliveriesContext';
 
 function DeliveryForm({ editMode = false }) {
+  const { createDeliveries } = useDeliveries();
   const {
     register,
     handleSubmit,
@@ -27,7 +29,7 @@ function DeliveryForm({ editMode = false }) {
 
   function onSubmit(data) {
     const newDelivery = { ...data, netWeight };
-    console.log(newDelivery);
+    createDeliveries(newDelivery);
   }
 
   function handleReset() {

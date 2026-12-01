@@ -1,6 +1,8 @@
 import { LuPencil, LuTrash2 } from 'react-icons/lu';
+import { useDeliveries } from '../../contexts/DeliveriesContext';
 
-function DeliveryTable({ deliveries, showLatest = false }) {
+function DeliveryTable({ showLatest = false }) {
+  const { deliveries } = useDeliveries();
   let displayedDeliveries = showLatest
     ? deliveries
         .slice()

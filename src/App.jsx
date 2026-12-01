@@ -4,23 +4,26 @@ import Dashboard from './pages/Dashboard';
 import Customers from './pages/Customers';
 import CreateDelivery from './pages/CreateDelivery';
 import Deliveries from './pages/Deliveries';
+import { DeliveriesProvider } from './contexts/DeliveriesContext';
 
 function App() {
   return (
-    <Routes>
-      <Route element={<AppLayout />}>
-        <Route index element={<Dashboard />} />
-        <Route path='/customers' element={<Customers />} />
-        <Route path='/deliveries' element={<Deliveries />} />
-        <Route path='/deliveries/new' element={<CreateDelivery />} />
-        <Route path='/receipts' element={<p>دریافتی ها</p>} />
-        <Route path='/expenses' element={<p>هزینه‌های جانبی</p>} />
-        <Route path='/customer-invoices' element={<p>صورتحساب مشتریان</p>} />
-        <Route path='/checks' element={<p>مدیریت چک ها</p>} />
-        <Route path='/reports' element={<p>گزارش‌ها</p>} />
-        <Route path='/settings' element={<p>تنظیمات</p>} />
-      </Route>
-    </Routes>
+    <DeliveriesProvider>
+      <Routes>
+        <Route element={<AppLayout />}>
+          <Route index element={<Dashboard />} />
+          <Route path='/customers' element={<Customers />} />
+          <Route path='/deliveries' element={<Deliveries />} />
+          <Route path='/deliveries/new' element={<CreateDelivery />} />
+          <Route path='/receipts' element={<p>دریافتی ها</p>} />
+          <Route path='/expenses' element={<p>هزینه‌های جانبی</p>} />
+          <Route path='/customer-invoices' element={<p>صورتحساب مشتریان</p>} />
+          <Route path='/checks' element={<p>مدیریت چک ها</p>} />
+          <Route path='/reports' element={<p>گزارش‌ها</p>} />
+          <Route path='/settings' element={<p>تنظیمات</p>} />
+        </Route>
+      </Routes>
+    </DeliveriesProvider>
   );
 }
 
