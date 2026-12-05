@@ -8,6 +8,7 @@ import 'react-multi-date-picker/styles/colors/green.css';
 import { useState } from 'react';
 import { useDeliveries } from '../../contexts/DeliveriesContext';
 import { useCustomers } from '../../contexts/CustomersContext';
+import { findCustomer } from '../../utils/utilities';
 
 function DeliveryForm({ editMode = false }) {
   const { customers } = useCustomers();
@@ -30,7 +31,8 @@ function DeliveryForm({ editMode = false }) {
   const netWeight = hasBothWeights ? Number(grossWeight) - Number(tareWeight) : null;
 
   function onSubmit(data) {
-    const newDelivery = { ...data, netWeight };
+    const id = 256;
+    const newDelivery = { ...data, netWeight, id, customerName: findCustomer(customers, data.userId).name };
     createDeliveries(newDelivery);
   }
 
@@ -72,7 +74,7 @@ function DeliveryForm({ editMode = false }) {
               type='number'
               min='100'
               className='block px-3 py-3 border border-border focus:border-primary rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-100 w-full h-10 text-sm transition-colors'
-              {...register('code')}
+              {...register('code', { valueAsNumber: true })}
             />
           </div>
         </div>
@@ -88,13 +90,15 @@ function DeliveryForm({ editMode = false }) {
             id='customer'
             defaultValue=''
             className='block px-3 py-2 border border-border focus:border-primary rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-100 w-full h-10 text-sm transition-colors'
-            {...register('userId', { required: 'مشتری رو انتخاب کنید' })}
+            {...register('userId', { required: 'مشتری رو انتخاب کنید', valueAsNumber: true })}
           >
             <option value='' disabled>
               مشتری رو انتخاب کنید
             </option>
             {customers.map((customer) => (
-              <option value={customer.id}>{customer.name}</option>
+              <option value={customer.id} key={customer.id}>
+                {customer.name}
+              </option>
             ))}
           </select>
         </div>
@@ -130,6 +134,7 @@ function DeliveryForm({ editMode = false }) {
               autoComplete='off'
               {...register('grossWeight', {
                 required: 'وزن پر را وارد کنید!',
+                valueAsNumber: true,
               })}
             />
           </div>
@@ -146,7 +151,7 @@ function DeliveryForm({ editMode = false }) {
               className='block px-3 py-3 border border-border focus:border-primary rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-100 w-full h-10 text-sm transition-colors'
               placeholder='وزن خالی را وارد کنید'
               autoComplete='off'
-              {...register('tareWeight')}
+              {...register('tareWeight', { valueAsNumber: true })}
             />
           </div>
           <div className='flex flex-col gap-2'>

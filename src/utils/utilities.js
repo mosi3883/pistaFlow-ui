@@ -53,3 +53,9 @@ export function getTodayWeightChangePercent(deliveries) {
     ? null
     : Number((((todayWeights - yesterdayWeights) / yesterdayWeights) * 100).toFixed(2));
 }
+
+export function findCustomer(customers, id) {
+  console.log(customers, id);
+  console.log(customers.find((customer) => customer.id === id));
+  return customers.find((customer) => customer.id === id);
+}

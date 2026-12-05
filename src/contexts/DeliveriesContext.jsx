@@ -2206,20 +2206,9 @@ const initDeliveries = [
 ];
 export function DeliveriesProvider({ children }) {
   const [deliveries, setDeliveries] = useState(initDeliveries);
-  console.log(deliveries);
+
   function createDeliveries(newDelivery) {
-    console.log({
-      id: 1,
-      userId: 1,
-      customerName: 'علی احمدی',
-      code: 147,
-      pistaType: 'فندقی',
-      date: '2026-12-24',
-      grossWeight: 5337,
-      tareWeight: 1871,
-      netWeight: 3466,
-    });
-    console.log(newDelivery);
+    console.log('newDelivery', newDelivery);
     setDeliveries((prevDeliveries) => [...prevDeliveries, newDelivery]);
   }
   return (
