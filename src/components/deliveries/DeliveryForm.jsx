@@ -7,8 +7,10 @@ import persian_fa from 'react-date-object/locales/persian_fa';
 import 'react-multi-date-picker/styles/colors/green.css';
 import { useState } from 'react';
 import { useDeliveries } from '../../contexts/DeliveriesContext';
+import { useCustomers } from '../../contexts/CustomersContext';
 
 function DeliveryForm({ editMode = false }) {
+  const { customers } = useCustomers();
   const { createDeliveries } = useDeliveries();
   const {
     register,
@@ -88,9 +90,12 @@ function DeliveryForm({ editMode = false }) {
             className='block px-3 py-2 border border-border focus:border-primary rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-100 w-full h-10 text-sm transition-colors'
             {...register('userId', { required: 'مشتری رو انتخاب کنید' })}
           >
-            <option value=''>مشتری رو انتخاب کنید</option>
-            <option value='1'>علی</option>
-            <option value='2'>محمد</option>
+            <option value='' disabled>
+              مشتری رو انتخاب کنید
+            </option>
+            {customers.map((customer) => (
+              <option value={customer.id}>{customer.name}</option>
+            ))}
           </select>
         </div>
 

@@ -2,8 +2,10 @@ import { useState } from 'react';
 import Modal from '../../ui/Modal';
 import Button from '../../ui/Button';
 import CustomerForm from './CustomerForm';
+import { useCustomers } from '../../contexts/CustomersContext';
 
-function CustomerHeader({ addCustomer }) {
+function CustomerHeader() {
+  const { addCustomer } = useCustomers();
   const [isModalOpen, setIsModalOpen] = useState(false);
   function handleClose() {
     setIsModalOpen(false);
