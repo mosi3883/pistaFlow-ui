@@ -1,16 +1,18 @@
 import { useForm } from 'react-hook-form';
 import Button from '../../ui/Button';
 import { Slide, toast } from 'react-toastify';
+import { useCustomers } from '../../contexts/CustomersContext';
 
-function CustomerForm({ handleClose, editMode = false, customer = {}, onCreate, onUpdate }) {
+function CustomerForm({ handleClose, editMode = false, customer = {} }) {
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm();
+  } = useForm({ values: customer });
+  const { addCustomer, updateCustomer } = useCustomers();
   function onSubmit(data) {
     if (editMode) {
-      onUpdate(customer.id, data);
+      updateCustomer(customer.id, data);
       // onsuccess show 'کاربر با موفقیت بروز شد'
       toast.success('کاربر با موفقیت بروز شد', {
         transition: Slide,
@@ -22,7 +24,7 @@ function CustomerForm({ handleClose, editMode = false, customer = {}, onCreate, 
       // on error show 'خطا در ویرایش کاربر'
       //toast.error('خطا در ویرایش کاربر');
     } else {
-      onCreate(data);
+      addCustomer(data);
       // onsuccess show 'کاربر با موفقیت اضافه شد'
       toast.success('کاربر با موفقیت اضافه شد', {
         transition: Slide,

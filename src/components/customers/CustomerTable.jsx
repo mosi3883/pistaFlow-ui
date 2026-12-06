@@ -4,8 +4,10 @@ import Modal from '../../ui/Modal';
 
 import CustomerForm from './CustomerForm';
 import NoCustomer from './NoCustomer';
+import { useCustomers } from '../../contexts/CustomersContext';
 
-function CustomerTable({ customers, onUpdate, onDelete }) {
+function CustomerTable({ customers }) {
+  const { deleteCustomer } = useCustomers();
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const [customer, setCustomer] = useState({});
@@ -16,7 +18,7 @@ function CustomerTable({ customers, onUpdate, onDelete }) {
 
   function handleDelete(id) {
     //? needs toast conform
-    confirm('آیا مشتری حذف شود؟') ? onDelete(id) : '';
+    confirm('آیا مشتری حذف شود؟') ? deleteCustomer(id) : '';
   }
 
   function handleClose() {
@@ -61,7 +63,7 @@ function CustomerTable({ customers, onUpdate, onDelete }) {
         </tbody>
       </table>
       <Modal isOpen={isModalOpen} handleClose={handleClose} className='max-w-md'>
-        <CustomerForm editMode customer={customer} handleClose={handleClose} onUpdate={onUpdate} />
+        <CustomerForm editMode customer={customer} handleClose={handleClose} />
       </Modal>
     </>
   );

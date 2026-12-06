@@ -2,10 +2,8 @@ import { useState } from 'react';
 import Modal from '../../ui/Modal';
 import Button from '../../ui/Button';
 import CustomerForm from './CustomerForm';
-import { useCustomers } from '../../contexts/CustomersContext';
 
 function CustomerHeader() {
-  const { addCustomer } = useCustomers();
   const [isModalOpen, setIsModalOpen] = useState(false);
   function handleClose() {
     setIsModalOpen(false);
@@ -21,7 +19,7 @@ function CustomerHeader() {
       </Button>
       <Modal isOpen={isModalOpen} handleClose={handleClose} className='max-w-md'>
         <h3 className='mb-4 font-semibold text-heading'>افزودن مشتری</h3>
-        <CustomerForm handleClose={handleClose} onCreate={addCustomer} />
+        <CustomerForm handleClose={handleClose} />
       </Modal>
     </header>
   );

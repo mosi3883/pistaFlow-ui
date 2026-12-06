@@ -1,8 +1,9 @@
 import { LuPencil, LuTrash2 } from 'react-icons/lu';
 import { useDeliveries } from '../../contexts/DeliveriesContext';
+import Button from '../../ui/Button';
 
 function DeliveryTable({ showLatest = false }) {
-  const { deliveries } = useDeliveries();
+  const { deliveries, deleteDelivery } = useDeliveries();
   let displayedDeliveries = showLatest
     ? deliveries
         .slice()
@@ -63,10 +64,16 @@ function DeliveryTable({ showLatest = false }) {
               ) : (
                 <td className='px-4 py-4 text-sm text-right'>
                   <div className='flex justify-center gap-3'>
-                    <button className='p-2 cursor-pointer'>
+                    <Button
+                      to={`/deliveries/${delivery.id}`}
+                      model='link'
+                      variant='basic'
+                      size='basic'
+                      className='p-2 cursor-pointer'
+                    >
                       <LuPencil size={20} />
-                    </button>
-                    <button className='p-2 cursor-pointer'>
+                    </Button>
+                    <button className='p-2 cursor-pointer' onClick={() => deleteDelivery(delivery.id)}>
                       <LuTrash2 size={20} className='text-red-700 hover:text-red-500 transition-colors duration-150' />
                     </button>
                   </div>

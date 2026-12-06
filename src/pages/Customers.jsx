@@ -6,7 +6,7 @@ import { useCustomers } from '../contexts/CustomersContext';
 
 function Customers() {
   const [search, setSearch] = useState('');
-  const { customers, updateCustomer, deleteCustomer } = useCustomers();
+  const { customers } = useCustomers();
 
   const displayedCustomers = customers.filter(function (customer) {
     return search
@@ -26,7 +26,7 @@ function Customers() {
         </div>
         <CustomerSearch onSearch={setSearch} />
 
-        <CustomerTable customers={displayedCustomers} onUpdate={updateCustomer} onDelete={deleteCustomer} />
+        <CustomerTable customers={displayedCustomers} />
       </div>
     </>
   );

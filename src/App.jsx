@@ -6,6 +6,7 @@ import CreateDelivery from './pages/CreateDelivery';
 import Deliveries from './pages/Deliveries';
 import { DeliveriesProvider } from './contexts/DeliveriesContext';
 import { CustomersProvider } from './contexts/CustomersContext';
+import EditDelivery from './pages/EditDelivery';
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
             <Route path='/customers' element={<Customers />} />
             <Route path='/deliveries' element={<Deliveries />} />
             <Route path='/deliveries/new' element={<CreateDelivery />} />
+            <Route path='/deliveries/:id' element={<EditDelivery />} />
             <Route path='/receipts' element={<p>دریافتی ها</p>} />
             <Route path='/expenses' element={<p>هزینه‌های جانبی</p>} />
             <Route path='/customer-invoices' element={<p>صورتحساب مشتریان</p>} />

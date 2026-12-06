@@ -59,3 +59,12 @@ export function findCustomer(customers, id) {
   console.log(customers.find((customer) => customer.id === id));
   return customers.find((customer) => customer.id === id);
 }
+
+export function findDelivery(deliveries, id) {
+  console.log('a', deliveries, id);
+  console.log(
+    'xd',
+    deliveries.find((delivery) => delivery.id === +id),
+  );
+  return deliveries.find((delivery) => delivery.id === +id);
+}

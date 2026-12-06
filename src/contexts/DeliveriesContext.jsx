@@ -1,7 +1,12 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useState } from 'react';
 
-const DeliveriesContext = createContext();
+const DeliveriesContext = createContext({
+  deliveries: [],
+  addDelivery: () => {},
+  updateDelivery: () => {},
+  deleteDelivery: () => {},
+});
 const initDeliveries = [
   {
     id: 1,
@@ -2207,12 +2212,15 @@ const initDeliveries = [
 export function DeliveriesProvider({ children }) {
   const [deliveries, setDeliveries] = useState(initDeliveries);
 
-  function createDeliveries(newDelivery) {
-    console.log('newDelivery', newDelivery);
-    setDeliveries((prevDeliveries) => [...prevDeliveries, newDelivery]);
+  function addDelivery(newDelivery) {
+    setDeliveries((prevDeliveries) => {
+      const nextId = Math.max(0, ...prevDeliveries.map((d) => d.id)) + 1;
+
+      return [...prevDeliveries, { ...newDelivery, id: nextId }];
+    });
   }
   return (
-    <DeliveriesContext.Provider value={{ deliveries, setDeliveries, createDeliveries }}>
+    <DeliveriesContext.Provider value={{ deliveries, setDeliveries, addDelivery }}>
       {children}
     </DeliveriesContext.Provider>
   );

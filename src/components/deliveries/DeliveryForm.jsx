@@ -5,35 +5,47 @@ import DatePicker from 'react-multi-date-picker';
 import persian from 'react-date-object/calendars/persian';
 import persian_fa from 'react-date-object/locales/persian_fa';
 import 'react-multi-date-picker/styles/colors/green.css';
-import { useState } from 'react';
+
 import { useDeliveries } from '../../contexts/DeliveriesContext';
 import { useCustomers } from '../../contexts/CustomersContext';
 import { findCustomer } from '../../utils/utilities';
+import { Slide, toast } from 'react-toastify';
 
-function DeliveryForm({ editMode = false }) {
+function DeliveryForm({ editMode = false, delivery = {} }) {
+  console.log(delivery);
   const { customers } = useCustomers();
-  const { createDeliveries } = useDeliveries();
+  const { addDelivery, updateDelivery } = useDeliveries();
   const {
     register,
     handleSubmit,
     reset,
     control,
-    setValue,
     formState: { errors },
-  } = useForm();
-  const [date, setDate] = useState(new Date());
-  setValue('date', date);
+  } = useForm({ values: delivery });
   const grossWeight = useWatch({ control, name: 'grossWeight' });
   const tareWeight = useWatch({ control, name: 'tareWeight' });
 
-  const hasBothWeights =
-    grossWeight !== undefined && grossWeight !== '' && tareWeight !== undefined && tareWeight !== '';
-  const netWeight = hasBothWeights ? Number(grossWeight) - Number(tareWeight) : null;
+  const hasBothWeights = !isNaN(grossWeight) && grossWeight !== '' && !isNaN(tareWeight) && tareWeight !== '';
+  const netWeight = hasBothWeights ? grossWeight - tareWeight : null;
 
   function onSubmit(data) {
-    const id = 256;
-    const newDelivery = { ...data, netWeight, id, customerName: findCustomer(customers, data.userId).name };
-    createDeliveries(newDelivery);
+    if (editMode) {
+      updateDelivery(delivery.id, data);
+
+      toast.success('ورودی با موفقیت بروز شد', {
+        transition: Slide,
+        autoClose: 2500,
+        position: 'top-center',
+      });
+    } else {
+      addDelivery({ ...data, netWeight, date: '2026-12-06', customerName: findCustomer(customers, data.userId).name });
+      toast.success('ورودی با موفقیت ثبت شد', {
+        transition: Slide,
+        autoClose: 2500,
+        position: 'top-center',
+      });
+      handleReset();
+    }
   }
 
   function handleReset() {
@@ -56,8 +68,6 @@ function DeliveryForm({ editMode = false }) {
               calendarPosition='bottom-right'
               className='green'
               inputClass='block px-3 py-3 border border-border focus:border-primary rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-100 w-full h-10 text-sm transition-colors'
-              value={date}
-              onChange={setDate}
             />
           </div>
           <div className='flex flex-col gap-2 w-1/2'>
