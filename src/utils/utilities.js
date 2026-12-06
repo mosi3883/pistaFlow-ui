@@ -26,10 +26,11 @@ export function getTotalSeasonNetWeight(deliveries) {
 export function getTotalNetWeightByDate(deliveries, dateString) {
   return getDeliveriesByDate(deliveries, dateString).reduce((total, delivery) => total + (delivery.netWeight ?? 0), 0);
 }
-export function getCustomerNetWeightTotals(deliveries) {
+export function getCustomerNetWeightTotals(customers, deliveries) {
   return Object.values(
     deliveries.reduce((acc, delivery) => {
-      const { userId, customerName, netWeight } = delivery;
+      const { userId, netWeight } = delivery;
+      const customerName = findCustomer(customers, userId).name;
 
       if (!acc[userId]) {
         acc[userId] = {
@@ -55,16 +56,9 @@ export function getTodayWeightChangePercent(deliveries) {
 }
 
 export function findCustomer(customers, id) {
-  console.log(customers, id);
-  console.log(customers.find((customer) => customer.id === id));
   return customers.find((customer) => customer.id === id);
 }
 
 export function findDelivery(deliveries, id) {
-  console.log('a', deliveries, id);
-  console.log(
-    'xd',
-    deliveries.find((delivery) => delivery.id === +id),
-  );
   return deliveries.find((delivery) => delivery.id === +id);
 }

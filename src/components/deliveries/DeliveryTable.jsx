@@ -1,15 +1,22 @@
 import { LuPencil, LuTrash2 } from 'react-icons/lu';
 import { useDeliveries } from '../../contexts/DeliveriesContext';
 import Button from '../../ui/Button';
+import { findCustomer } from '../../utils/utilities';
+import { useCustomers } from '../../contexts/CustomersContext';
 
 function DeliveryTable({ showLatest = false }) {
   const { deliveries, deleteDelivery } = useDeliveries();
+  const { customers } = useCustomers();
   let displayedDeliveries = showLatest
     ? deliveries
         .slice()
         .sort((a, b) => new Date(b.date) - new Date(a.date))
         .slice(0, 5)
     : deliveries;
+  function handleDelete(id) {
+    //? needs toast conform
+    confirm('آیا ورودی حذف شود؟') ? deleteDelivery(id) : '';
+  }
   return (
     <>
       <table className='w-full'>
@@ -41,7 +48,7 @@ function DeliveryTable({ showLatest = false }) {
                 {Intl.DateTimeFormat('fa-IR', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(delivery.date))}
               </td>
               <td className='px-4 py-4 text-sm text-right'>{delivery.code}</td>
-              <td className='px-4 py-4 text-sm text-right'>{delivery.customerName}</td>
+              <td className='px-4 py-4 text-sm text-right'>{findCustomer(customers, delivery.userId).name}</td>
               <td className='px-4 py-4 text-sm text-right'>{delivery.pistaType}</td>
               {showLatest ? (
                 ''
@@ -73,7 +80,7 @@ function DeliveryTable({ showLatest = false }) {
                     >
                       <LuPencil size={20} />
                     </Button>
-                    <button className='p-2 cursor-pointer' onClick={() => deleteDelivery(delivery.id)}>
+                    <button className='p-2 cursor-pointer' onClick={() => handleDelete(delivery.id)}>
                       <LuTrash2 size={20} className='text-red-700 hover:text-red-500 transition-colors duration-150' />
                     </button>
                   </div>

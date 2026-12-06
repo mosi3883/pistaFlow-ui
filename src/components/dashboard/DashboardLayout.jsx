@@ -22,10 +22,12 @@ import {
   getTotalSeasonNetWeight,
 } from '../../utils/utilities';
 import { useDeliveries } from '../../contexts/DeliveriesContext';
+import { useCustomers } from '../../contexts/CustomersContext';
 function DashboardLayout() {
   const { deliveries } = useDeliveries();
-  const customerNetWeightTotals = getCustomerNetWeightTotals(deliveries);
-  console.log('customerNetWeightTotals', customerNetWeightTotals);
+  const { customers } = useCustomers();
+  const customerNetWeightTotals = getCustomerNetWeightTotals(customers, deliveries);
+
   const totalSeasonNetWeight = getTotalSeasonNetWeight(deliveries);
   const todayNetWeight = getTotalNetWeightByDate(deliveries, todayDateString);
   const yesterdayNetWeight = getTotalNetWeightByDate(deliveries, yesterdayDateString);
