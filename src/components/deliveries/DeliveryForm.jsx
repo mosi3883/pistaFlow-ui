@@ -8,7 +8,7 @@ import 'react-multi-date-picker/styles/colors/green.css';
 
 import { useDeliveries } from '../../contexts/DeliveriesContext';
 import { useCustomers } from '../../contexts/CustomersContext';
-import { findCustomer } from '../../utils/utilities';
+import { getCustomerName } from '../../utils/utilities';
 import { Slide, toast } from 'react-toastify';
 
 function DeliveryForm({ editMode = false, delivery = {} }) {
@@ -37,7 +37,7 @@ function DeliveryForm({ editMode = false, delivery = {} }) {
         position: 'top-center',
       });
     } else {
-      addDelivery({ ...data, netWeight, date: '2026-12-06', customerName: findCustomer(customers, data.userId).name });
+      addDelivery({ ...data, netWeight, date: '2026-12-06', customerName: getCustomerName(customers, data.userId) });
       toast.success('ورودی با موفقیت ثبت شد', {
         transition: Slide,
         autoClose: 2500,

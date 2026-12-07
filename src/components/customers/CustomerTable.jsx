@@ -6,7 +6,7 @@ import CustomerForm from './CustomerForm';
 import NoCustomer from './NoCustomer';
 import { useCustomers } from '../../contexts/CustomersContext';
 
-function CustomerTable({ customers }) {
+function CustomerTable({ customers = [] }) {
   const { deleteCustomer } = useCustomers();
   const [isModalOpen, setIsModalOpen] = useState(false);
 

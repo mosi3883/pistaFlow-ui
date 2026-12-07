@@ -1,49 +1,9 @@
 import { CartesianGrid, Legend, Line, LineChart, Tooltip, XAxis, YAxis } from 'recharts';
+import { getDailyDeliveryWeightData } from '../../utils/utilities';
 // import { RechartsDevtools } from '@recharts/devtools';
 
 // #region Sample data
-const dailyDeliveryWeightData = [
-  {
-    dateLabel: 'آبان ۴',
-    netWeight: 27562,
-  },
-  {
-    dateLabel: 'آبان ۵',
-    netWeight: 24362,
-  },
-  {
-    dateLabel: 'آبان ۶',
-    netWeight: 12750,
-  },
-  {
-    dateLabel: 'آبان ۷',
-    netWeight: 34152,
-  },
-  {
-    dateLabel: 'آبان ۸',
-    netWeight: 30856,
-  },
-  {
-    dateLabel: 'آبان ۹',
-    netWeight: 24850,
-  },
-  {
-    dateLabel: 'آبان ۱۰',
-    netWeight: 12750,
-  },
-  {
-    dateLabel: 'آبان ۱۱',
-    netWeight: 34152,
-  },
-  {
-    dateLabel: 'آبان ۱۲',
-    netWeight: 30856,
-  },
-  {
-    dateLabel: 'آبان ۱۳',
-    netWeight: 24850,
-  },
-];
+const dailyDeliveryWeightData = getDailyDeliveryWeightData();
 
 // #endregion
 function DailyDeliveryWeightChart() {

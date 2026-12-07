@@ -1,7 +1,7 @@
 import { LuPencil, LuTrash2 } from 'react-icons/lu';
 import { useDeliveries } from '../../contexts/DeliveriesContext';
 import Button from '../../ui/Button';
-import { findCustomer } from '../../utils/utilities';
+import { getCustomerName } from '../../utils/utilities';
 import { useCustomers } from '../../contexts/CustomersContext';
 
 function DeliveryTable({ showLatest = false }) {
@@ -48,7 +48,7 @@ function DeliveryTable({ showLatest = false }) {
                 {Intl.DateTimeFormat('fa-IR', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(delivery.date))}
               </td>
               <td className='px-4 py-4 text-sm text-right'>{delivery.code}</td>
-              <td className='px-4 py-4 text-sm text-right'>{findCustomer(customers, delivery.userId).name}</td>
+              <td className='px-4 py-4 text-sm text-right'>{getCustomerName(customers, delivery.userId)}</td>
               <td className='px-4 py-4 text-sm text-right'>{delivery.pistaType}</td>
               {showLatest ? (
                 ''

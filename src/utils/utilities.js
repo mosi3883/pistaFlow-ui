@@ -30,7 +30,7 @@ export function getCustomerNetWeightTotals(customers, deliveries) {
   return Object.values(
     deliveries.reduce((acc, delivery) => {
       const { userId, netWeight } = delivery;
-      const customerName = findCustomer(customers, userId).name;
+      const customerName = getCustomerName(customers, userId);
 
       if (!acc[userId]) {
         acc[userId] = {
@@ -59,6 +59,65 @@ export function findCustomer(customers, id) {
   return customers.find((customer) => customer.id === id);
 }
 
+export function getCustomerName(customers, id) {
+  const customer = findCustomer(customers, id);
+  if (!customer) return '-';
+  return customer?.name;
+}
+
 export function findDelivery(deliveries, id) {
   return deliveries.find((delivery) => delivery.id === +id);
+}
+
+export function getPersianDateString(date) {
+  return new Intl.DateTimeFormat('fa-IR', { dateStyle: 'medium' }).format(date);
+}
+/*
+
+*/
+export function getDailyDeliveryWeightData(deliveries = []) {
+  console.log(deliveries);
+  //! this method is not complete
+  return [
+    {
+      dateLabel: 'آبان ۴',
+      netWeight: 27562,
+    },
+    {
+      dateLabel: 'آبان ۵',
+      netWeight: 24362,
+    },
+    {
+      dateLabel: 'آبان ۶',
+      netWeight: 12750,
+    },
+    {
+      dateLabel: 'آبان ۷',
+      netWeight: 34152,
+    },
+    {
+      dateLabel: 'آبان ۸',
+      netWeight: 30856,
+    },
+    {
+      dateLabel: 'آبان ۹',
+      netWeight: 24850,
+    },
+    {
+      dateLabel: 'آبان ۱۰',
+      netWeight: 12750,
+    },
+    {
+      dateLabel: 'آبان ۱۱',
+      netWeight: 34152,
+    },
+    {
+      dateLabel: 'آبان ۱۲',
+      netWeight: 30856,
+    },
+    {
+      dateLabel: 'آبان ۱۳',
+      netWeight: 24850,
+    },
+  ];
 }

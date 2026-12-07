@@ -20,21 +20,24 @@ import {
   yesterdayDate,
   getCustomerNetWeightTotals,
   getTotalSeasonNetWeight,
+  getPersianDateString,
 } from '../../utils/utilities';
 import { useDeliveries } from '../../contexts/DeliveriesContext';
 import { useCustomers } from '../../contexts/CustomersContext';
 function DashboardLayout() {
   const { deliveries } = useDeliveries();
   const { customers } = useCustomers();
+  // calculate top 5 users by input
   const customerNetWeightTotals = getCustomerNetWeightTotals(customers, deliveries);
-
-  const totalSeasonNetWeight = getTotalSeasonNetWeight(deliveries);
-  const todayNetWeight = getTotalNetWeightByDate(deliveries, todayDateString);
-  const yesterdayNetWeight = getTotalNetWeightByDate(deliveries, yesterdayDateString);
   const topFiveCustomersByNetWeight = customerNetWeightTotals
     .slice()
     .sort((a, b) => b.totalSeasonNetWeight - a.totalSeasonNetWeight)
     .slice(0, 5);
+  // total net
+  const totalSeasonNetWeight = getTotalSeasonNetWeight(deliveries);
+  const todayNetWeight = getTotalNetWeightByDate(deliveries, todayDateString);
+  const yesterdayNetWeight = getTotalNetWeightByDate(deliveries, yesterdayDateString);
+
   const todayWeightChangePercent = getTodayWeightChangePercent(deliveries);
   return (
     <>
@@ -67,9 +70,7 @@ function DashboardLayout() {
                 </div>
               )}
             </div>
-            <p className='mt-2 text-muted text-xs'>
-              در تاریخ {new Intl.DateTimeFormat('fa-IR', { dateStyle: 'medium' }).format(todayDate)}
-            </p>
+            <p className='mt-2 text-muted text-xs'>در تاریخ {getPersianDateString(todayDate)}</p>
           </div>
         </div>
 
@@ -83,9 +84,7 @@ function DashboardLayout() {
             <div className='font-bold text-heading text-2xl'>
               {Intl.NumberFormat('fa-IR').format(yesterdayNetWeight)} کیلوگرم
             </div>
-            <p className='mt-2 text-muted text-xs'>
-              در تاریخ {new Intl.DateTimeFormat('fa-IR', { dateStyle: 'medium' }).format(yesterdayDate)}
-            </p>
+            <p className='mt-2 text-muted text-xs'>در تاریخ {getPersianDateString(yesterdayDate)}</p>
           </div>
         </div>
 
