@@ -1,4 +1,4 @@
-import { useForm, useWatch } from 'react-hook-form';
+import { Controller, useForm, useWatch } from 'react-hook-form';
 import { LuCalculator, LuCalendarDays, LuHash, LuLeaf, LuScale, LuUserRound } from 'react-icons/lu';
 import Button from '../../ui/Button';
 import DatePicker from 'react-multi-date-picker';
@@ -8,7 +8,7 @@ import 'react-multi-date-picker/styles/colors/green.css';
 
 import { useDeliveries } from '../../contexts/DeliveriesContext';
 import { useCustomers } from '../../contexts/CustomersContext';
-import { getCustomerName } from '../../utils/utilities';
+
 import { Slide, toast } from 'react-toastify';
 
 function DeliveryForm({ editMode = false, delivery = {} }) {
@@ -28,8 +28,9 @@ function DeliveryForm({ editMode = false, delivery = {} }) {
   const netWeight = hasBothWeights ? grossWeight - tareWeight : null;
 
   function onSubmit(data) {
+    const newDelivery = { ...data, netWeight };
     if (editMode) {
-      updateDelivery(delivery.id, data);
+      updateDelivery(delivery.id, newDelivery);
 
       toast.success('ورودی با موفقیت بروز شد', {
         transition: Slide,
@@ -37,7 +38,7 @@ function DeliveryForm({ editMode = false, delivery = {} }) {
         position: 'top-center',
       });
     } else {
-      addDelivery({ ...data, netWeight, date: '2026-12-06', customerName: getCustomerName(customers, data.userId) });
+      addDelivery(newDelivery);
       toast.success('ورودی با موفقیت ثبت شد', {
         transition: Slide,
         autoClose: 2500,
@@ -61,12 +62,24 @@ function DeliveryForm({ editMode = false, delivery = {} }) {
               <span>تاریخ</span>
               {errors.date ? <span className='text-red-600 text-xs'>({errors.date?.message})</span> : ''}
             </label>
-            <DatePicker
-              calendar={persian}
-              locale={persian_fa}
-              calendarPosition='bottom-right'
-              className='green'
-              inputClass='block px-3 py-3 border border-border focus:border-primary rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-100 w-full h-10 text-sm transition-colors'
+            <Controller
+              name='date'
+              control={control}
+              rules={{
+                required: 'تاریخ ورود را انتخاب کنید',
+              }}
+              render={({ field }) => (
+                <DatePicker
+                  value={field.value}
+                  onChange={field.onChange}
+                  calendar={persian}
+                  locale={persian_fa}
+                  calendarPosition='bottom-right'
+                  className='green'
+                  inputClass='block px-3 py-3 border border-border focus:border-primary rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-100 w-full h-10 text-sm transition-colors'
+                  placeholder='تاریخ ورود را انتخاب کنید'
+                />
+              )}
             />
           </div>
           <div className='flex flex-col gap-2 w-1/2'>
@@ -151,6 +164,7 @@ function DeliveryForm({ editMode = false, delivery = {} }) {
                 required: 'وزن پر را وارد کنید!',
                 valueAsNumber: true,
               })}
+              min='0'
             />
           </div>
           <div className='flex flex-col gap-2'>
@@ -167,6 +181,7 @@ function DeliveryForm({ editMode = false, delivery = {} }) {
               placeholder='وزن خالی را وارد کنید'
               autoComplete='off'
               {...register('tareWeight', { valueAsNumber: true })}
+              min='0'
             />
           </div>
           <div className='flex flex-col gap-2'>
@@ -183,7 +198,6 @@ function DeliveryForm({ editMode = false, delivery = {} }) {
               disabled
               className='block disabled:bg-slate-200 px-3 py-3 border border-border focus:border-primary rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-100 w-full h-10 text-sm transition-colors disabled:cursor-not-allowed'
               value={netWeight === null ? 'وزن ها تکمیل نیست' : netWeight <= 0 ? 'ورودی وزن اشتباه' : `${netWeight}Kg`}
-              onChange={() => {}}
             />
           </div>
         </div>
