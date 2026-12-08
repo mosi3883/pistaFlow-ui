@@ -117,17 +117,11 @@ function DeliveryForm({ editMode = false, delivery = {} }) {
             <option value='' disabled>
               مشتری رو انتخاب کنید
             </option>
-            {customers.map((customer) =>
-              customer.id === delivery.userId ? (
-                <option value={customer.id} key={customer.id} selected>
-                  {customer.name}
-                </option>
-              ) : (
-                <option value={customer.id} key={customer.id}>
-                  {customer.name}
-                </option>
-              ),
-            )}
+            {customers.map((customer) => (
+              <option value={customer.id} key={customer.id}>
+                {customer.name}
+              </option>
+            ))}
           </select>
         </div>
 

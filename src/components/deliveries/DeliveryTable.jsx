@@ -12,7 +12,7 @@ function DeliveryTable({ showLatest = false }) {
         .slice()
         .sort((a, b) => new Date(b.date) - new Date(a.date))
         .slice(0, 5)
-    : deliveries;
+    : deliveries.sort((a, b) => new Date(b.date) - new Date(a.date));
   function handleDelete(id) {
     //? needs toast conform
     confirm('آیا ورودی حذف شود؟') ? deleteDelivery(id) : '';
