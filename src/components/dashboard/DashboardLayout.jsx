@@ -153,7 +153,7 @@ function DashboardLayout() {
           </div>
         </div>
         <div>
-          <DeliveryTable deliveries={deliveries} showLatest />
+          <DeliveryTable showLatest />
         </div>
       </div>
     </>

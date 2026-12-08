@@ -24,8 +24,15 @@ function DeliveryForm({ editMode = false, delivery = {} }) {
   const grossWeight = useWatch({ control, name: 'grossWeight' });
   const tareWeight = useWatch({ control, name: 'tareWeight' });
 
-  const hasBothWeights = !isNaN(grossWeight) && grossWeight !== '' && !isNaN(tareWeight) && tareWeight !== '';
-  const netWeight = hasBothWeights ? grossWeight - tareWeight : null;
+  const hasBothWeights =
+    grossWeight != null &&
+    grossWeight !== '' &&
+    tareWeight != null &&
+    tareWeight !== '' &&
+    Number.isFinite(Number(grossWeight)) &&
+    Number.isFinite(Number(tareWeight));
+
+  const netWeight = hasBothWeights ? Number(grossWeight) - Number(tareWeight) : null;
 
   function onSubmit(data) {
     const newDelivery = { ...data, netWeight };
@@ -174,7 +181,14 @@ function DeliveryForm({ editMode = false, delivery = {} }) {
               className='block px-3 py-3 border border-border focus:border-primary rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-100 w-full h-10 text-sm transition-colors'
               placeholder='وزن خالی را وارد کنید'
               autoComplete='off'
-              {...register('tareWeight', { valueAsNumber: true })}
+              {...register('tareWeight', {
+                valueAsNumber: true,
+                validate: (value) => {
+                  if (value == null || Number.isNaN(value)) return true;
+
+                  return value < Number(grossWeight) || 'وزن خالی باید کمتر از وزن پر باشد';
+                },
+              })}
               min='0'
             />
           </div>
