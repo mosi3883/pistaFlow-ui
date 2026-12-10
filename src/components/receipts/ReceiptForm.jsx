@@ -3,7 +3,8 @@ import Button from '../../ui/Button';
 import { Slide, toast } from 'react-toastify';
 import { useReceipts } from '../../contexts/ReceiptsContext';
 import { useCustomers } from '../../contexts/CustomersContext';
-import { LuUserRound } from 'react-icons/lu';
+import { LuCreditCard, LuUserRound } from 'react-icons/lu';
+import { paymentMethods } from '../../utils/utilities';
 
 function ReceiptForm({ handleClose, editMode = false, receipt = {} }) {
   const {
@@ -40,11 +41,6 @@ function ReceiptForm({ handleClose, editMode = false, receipt = {} }) {
       //toast('خطا در ساخت دریافتی');
     }
   }
-  const paymentMethods = [
-    { id: 1, paymentMethod: 'card', persianName: 'کارتخوان' },
-    { id: 2, paymentMethod: 'transfer', persianName: 'واریزی' },
-    { id: 3, paymentMethod: 'cash', persianName: 'نقدی' },
-  ];
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
@@ -73,7 +69,7 @@ function ReceiptForm({ handleClose, editMode = false, receipt = {} }) {
       </div>
       <div className='flex flex-col gap-2 mb-4'>
         <label htmlFor='paymentMethod' className='flex items-center gap-0.5 font-semibold text-base'>
-          <LuUserRound size={18} />
+          <LuCreditCard size={18} />
           <span>روش پرداخت</span>
           {errors.paymentMethod ? <span className='text-red-600 text-xs'>({errors.paymentMethod?.message})</span> : ''}
         </label>
@@ -82,14 +78,14 @@ function ReceiptForm({ handleClose, editMode = false, receipt = {} }) {
           id='paymentMethod'
           defaultValue=''
           className='block px-3 py-2 border border-border focus:border-primary rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-100 w-full h-10 text-sm transition-colors'
-          {...register('paymentMethod', { required: 'روش پرداخت رو انتخاب کنید', valueAsNumber: true })}
+          {...register('paymentMethod', { required: 'روش پرداخت رو انتخاب کنید' })}
         >
           <option value='' disabled>
             روش پرداخت رو انتخاب کنید
           </option>
-          {paymentMethods.map((paymentMethod) => (
-            <option value={paymentMethod.id} key={paymentMethod.id}>
-              {paymentMethod.persianName}
+          {paymentMethods.map((method) => (
+            <option value={method.name} key={method.id}>
+              {method.persianName}
             </option>
           ))}
         </select>
@@ -109,7 +105,11 @@ function ReceiptForm({ handleClose, editMode = false, receipt = {} }) {
           defaultValue={receipt ? receipt?.amount : ''}
           {...register('amount', {
             required: 'مبلغ را وارد کنید!',
-            type: String,
+            valueAsNumber: true,
+            min: {
+              value: 1,
+              message: 'مبلغ باید بیشتر از صفر باشد',
+            },
           })}
         />
       </div>
@@ -119,16 +119,13 @@ function ReceiptForm({ handleClose, editMode = false, receipt = {} }) {
           {errors.description ? <span className='text-red-600 text-xs'>({errors.description?.message})</span> : ''}
         </label>
 
-        <input
+        <textarea
           id='description'
           type='text'
           className='block px-3 py-3 border border-border focus:border-primary rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-100 w-full text-sm transition-colors'
           placeholder='توضیحات را وارد کنید'
           autoComplete='off'
-          {...register('description', {
-            required: 'توضیحات را وارد کنید!',
-            type: String,
-          })}
+          {...register('description')}
           defaultValue={receipt ? receipt?.description : ''}
         />
       </div>

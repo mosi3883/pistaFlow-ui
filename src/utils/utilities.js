@@ -46,6 +46,15 @@ export function getCustomerNetWeightTotals(customers, deliveries) {
     }, {}),
   );
 }
+export const paymentMethods = [
+  { id: 1, name: 'card', persianName: 'کارتخوان' },
+  { id: 2, name: 'transfer', persianName: 'واریزی' },
+  { id: 3, name: 'cash', persianName: 'نقدی' },
+];
+
+export function getPersianPaymentName(name) {
+  return paymentMethods.find((method) => method.name === name).persianName;
+}
 
 export function getTodayWeightChangePercent(deliveries) {
   const todayWeights = getTotalNetWeightByDate(deliveries, todayDateString);
@@ -75,8 +84,8 @@ export function getPersianDateString(date) {
 /*
 
 */
+// eslint-disable-next-line no-unused-vars
 export function getDailyDeliveryWeightData(deliveries = []) {
-  console.log(deliveries);
   //! this method is not complete
   return [
     {

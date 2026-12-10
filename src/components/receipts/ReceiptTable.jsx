@@ -6,7 +6,7 @@ import ReceiptForm from './ReceiptForm';
 import NoReceipt from './NoReceipt';
 import { useReceipts } from '../../contexts/ReceiptsContext';
 import { useCustomers } from '../../contexts/CustomersContext';
-import { getCustomerName } from '../../utils/utilities';
+import { getCustomerName, getPersianPaymentName } from '../../utils/utilities';
 function ReceiptTable({ receipts = [] }) {
   const { deleteReceipt } = useReceipts();
   const { customers } = useCustomers();
@@ -30,18 +30,6 @@ function ReceiptTable({ receipts = [] }) {
     return <NoReceipt message='دریافتی وجود ندارد' />;
   }
 
-  function getPersianPaymentMethod(paymentMethod) {
-    switch (paymentMethod) {
-      case 'cash':
-        return 'نقدی';
-      case 'card':
-        return 'کارتخوان';
-      case 'transfer':
-        return 'واریزی';
-      default:
-        return '-';
-    }
-  }
   //{ id: 31, userId: 31, amount: 14500000, date: '2026-11-25', paymentMethod: 'cash', description: '' }
   return (
     <>
@@ -62,7 +50,7 @@ function ReceiptTable({ receipts = [] }) {
                 {Intl.DateTimeFormat('fa-IR', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(receipt.date))}
               </td>
               <td className='px-4 py-4 text-sm text-right'>{getCustomerName(customers, receipt.userId)}</td>
-              <td className='px-4 py-4 text-sm text-right'>{getPersianPaymentMethod(receipt.paymentMethod)}</td>
+              <td className='px-4 py-4 text-sm text-right'>{getPersianPaymentName(receipt.paymentMethod)}</td>
               <td className='px-4 py-4 text-sm text-right'> {Intl.NumberFormat('fa-IR').format(receipt.amount)}</td>
               <td className='px-4 py-4 text-sm text-right'>
                 <div className='flex justify-center gap-3'>
@@ -79,6 +67,7 @@ function ReceiptTable({ receipts = [] }) {
         </tbody>
       </table>
       <Modal isOpen={isModalOpen} handleClose={handleClose} className='max-w-md'>
+        <h3 className='mb-4 font-semibold text-heading'>ویرایش دریافتی</h3>
         <ReceiptForm editMode receipt={receipt} handleClose={handleClose} />
       </Modal>
     </>

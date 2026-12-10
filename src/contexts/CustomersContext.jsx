@@ -52,12 +52,7 @@ const initCustomers = [
   { id: 49, name: 'محسن حیدری', phone: '09331478549' },
   { id: 50, name: 'سجاد مرادی', phone: '09331478550' },
 ];
-const CustomersContext = createContext({
-  customers: [],
-  addCustomer: () => {},
-  updateCustomer: () => {},
-  deleteCustomer: () => {},
-});
+const CustomersContext = createContext(null);
 
 export function CustomersProvider({ children }) {
   const [customers, setCustomers] = useState(initCustomers);

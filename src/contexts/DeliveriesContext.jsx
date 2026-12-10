@@ -1,12 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useState } from 'react';
 
-const DeliveriesContext = createContext({
-  deliveries: [],
-  addDelivery: () => {},
-  updateDelivery: () => {},
-  deleteDelivery: () => {},
-});
+const DeliveriesContext = createContext(null);
 
 const initDeliveries = [
   {
