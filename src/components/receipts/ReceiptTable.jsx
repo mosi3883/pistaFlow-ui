@@ -38,6 +38,8 @@ function ReceiptTable({ receipts = [] }) {
         return 'کارتخوان';
       case 'transfer':
         return 'واریزی';
+      default:
+        return '-';
     }
   }
   //{ id: 31, userId: 31, amount: 14500000, date: '2026-11-25', paymentMethod: 'cash', description: '' }
