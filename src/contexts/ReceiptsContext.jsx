@@ -98,12 +98,7 @@ const initReceipts = [
   { id: 60, userId: 30, amount: 27000000, date: '2026-12-10', paymentMethod: 'card', description: 'پرداخت تکمیلی' },
 ];
 
-const ReceiptsContext = createContext({
-  receipts: [],
-  addReceipt: () => {},
-  updateReceipt: () => {},
-  deleteReceipt: () => {},
-});
+const ReceiptsContext = createContext(null);
 
 export function ReceiptsProvider({ children }) {
   const [receipts, setReceipts] = useState(initReceipts);

@@ -53,7 +53,7 @@ export const paymentMethods = [
 ];
 
 export function getPersianPaymentName(name) {
-  return paymentMethods.find((method) => method.name === name).persianName;
+  return paymentMethods.find((method) => method.name === name)?.persianName ?? '-';
 }
 
 export function getTodayWeightChangePercent(deliveries) {
