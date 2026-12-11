@@ -2033,6 +2033,6 @@ export function DeliveriesProvider({ children }) {
 
 export function useDeliveries() {
   const ctx = useContext(DeliveriesContext);
-  if (ctx === undefined) throw new Error('DeliveriesContext was used outside of DeliveriesProvider');
+  if (!ctx) throw new Error('DeliveriesContext was used outside of DeliveriesProvider');
   return ctx;
 }

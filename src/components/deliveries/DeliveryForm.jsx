@@ -10,7 +10,7 @@ import { useDeliveries } from '../../contexts/DeliveriesContext';
 import { useCustomers } from '../../contexts/CustomersContext';
 
 import { Slide, toast } from 'react-toastify';
-import SelectUser from '../common/SelectUser';
+import SelectCustomer from '../common/SelectCustomer';
 
 function DeliveryForm({ editMode = false, delivery = {} }) {
   const { customers } = useCustomers();
@@ -110,10 +110,10 @@ function DeliveryForm({ editMode = false, delivery = {} }) {
         </div>
 
         <div className='flex flex-col gap-2 mb-4'>
-          <SelectUser
+          <SelectCustomer
             customers={customers}
-            register={register('userId', { required: 'مشتری رو انتخاب کنید', valueAsNumber: true })}
-            errors={errors}
+            registration={register('userId', { required: 'مشتری رو انتخاب کنید', valueAsNumber: true })}
+            error={errors.userId}
           />
         </div>
 

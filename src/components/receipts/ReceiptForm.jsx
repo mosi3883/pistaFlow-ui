@@ -5,7 +5,7 @@ import { useReceipts } from '../../contexts/ReceiptsContext';
 import { useCustomers } from '../../contexts/CustomersContext';
 import { LuCreditCard } from 'react-icons/lu';
 import { paymentMethods } from '../../utils/utilities';
-import SelectUser from '../common/SelectUser';
+import SelectCustomer from '../common/SelectCustomer';
 
 function ReceiptForm({ handleClose, editMode = false, receipt = {} }) {
   const {
@@ -46,10 +46,10 @@ function ReceiptForm({ handleClose, editMode = false, receipt = {} }) {
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
       <div className='flex flex-col gap-2 mb-4'>
-        <SelectUser
+        <SelectCustomer
           customers={customers}
-          register={register('userId', { required: 'مشتری رو انتخاب کنید', valueAsNumber: true })}
-          errors={errors}
+          registration={register('userId', { required: 'مشتری رو انتخاب کنید', valueAsNumber: true })}
+          error={errors.userId}
         />
       </div>
       <div className='flex flex-col gap-2 mb-4'>

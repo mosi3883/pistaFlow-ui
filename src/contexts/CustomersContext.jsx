@@ -79,6 +79,6 @@ export function CustomersProvider({ children }) {
 
 export function useCustomers() {
   const ctx = useContext(CustomersContext);
-  if (ctx === undefined) throw new Error('CustomersContext was used outside of CustomersProvider');
+  if (!ctx) throw new Error('CustomersContext was used outside of CustomersProvider');
   return ctx;
 }

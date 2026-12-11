@@ -126,6 +126,6 @@ export function ReceiptsProvider({ children }) {
 
 export function useReceipts() {
   const ctx = useContext(ReceiptsContext);
-  if (ctx === undefined) throw new Error('ReceiptsContext was used outside of ReceiptsProvider');
+  if (!ctx) throw new Error('ReceiptsContext was used outside of ReceiptsProvider');
   return ctx;
 }
