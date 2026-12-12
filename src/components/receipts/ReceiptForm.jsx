@@ -6,6 +6,7 @@ import { useCustomers } from '../../contexts/CustomersContext';
 import { LuCreditCard } from 'react-icons/lu';
 import { paymentMethods } from '../../utils/utilities';
 import SelectCustomer from '../common/SelectCustomer';
+import NumberInput from '../common/NumberInput';
 
 function ReceiptForm({ handleClose, editMode = false, receipt = {} }) {
   const {
@@ -29,7 +30,7 @@ function ReceiptForm({ handleClose, editMode = false, receipt = {} }) {
       // on error show 'خطا در ویرایش دریافتی'
       //toast.error('خطا در ویرایش دریافتی');
     } else {
-      addReceipt(data);
+      addReceipt({ ...data, date: '2026-12-19' });
       // onsuccess show 'دریافتی با موفقیت اضافه شد'
       toast.success('دریافتی با موفقیت اضافه شد', {
         transition: Slide,
@@ -80,8 +81,17 @@ function ReceiptForm({ handleClose, editMode = false, receipt = {} }) {
           مبلغ
           {errors.amount ? <span className='text-red-600 text-xs'>({errors.amount?.message})</span> : ''}
         </label>
-
-        <input
+        <NumberInput
+          id='amount'
+          className='block px-3 py-3 border border-border focus:border-primary rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-100 w-full text-sm transition-colors'
+          placeholder=' مبلغ دریافتی را وارد کنید'
+          autoComplete='off'
+          defaultValue={receipt ? receipt?.amount : ''}
+          {...register('amount', {
+            required: 'مبلغ را وارد کنید!',
+          })}
+        />
+        {/* <input
           id='amount'
           type='number'
           className='block px-3 py-3 border border-border focus:border-primary rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-100 w-full text-sm transition-colors'
@@ -96,7 +106,7 @@ function ReceiptForm({ handleClose, editMode = false, receipt = {} }) {
               message: 'مبلغ باید بیشتر از صفر باشد',
             },
           })}
-        />
+        /> */}
       </div>
       <div className='flex flex-col gap-2 mb-4'>
         <label htmlFor='description' className='text-sm'>

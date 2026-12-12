@@ -102,7 +102,7 @@ const ReceiptsContext = createContext(null);
 
 export function ReceiptsProvider({ children }) {
   const [receipts, setReceipts] = useState(initReceipts);
-
+  console.log(receipts);
   function addReceipt(receipt) {
     setReceipts((prevReceipts) => {
       const nextId = Math.max(0, ...prevReceipts.map((c) => c.id)) + 1;
