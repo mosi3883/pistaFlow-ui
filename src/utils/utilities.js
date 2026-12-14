@@ -81,6 +81,10 @@ export function findDelivery(deliveries, id) {
 export function getPersianDateString(date) {
   return new Intl.DateTimeFormat('fa-IR', { dateStyle: 'medium' }).format(date);
 }
+
+export function getPersianNumber(num) {
+  return new Intl.NumberFormat('fa-IR').format(num);
+}
 /*
 
 */

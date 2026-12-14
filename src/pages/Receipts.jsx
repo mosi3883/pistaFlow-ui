@@ -5,6 +5,7 @@ import ReceiptTable from '../components/receipts/ReceiptTable';
 import { useReceipts } from '../contexts/ReceiptsContext';
 import { getCustomerName } from '../utils/utilities';
 import { useCustomers } from '../contexts/CustomersContext';
+import Pagination from '../components/common/Pagination';
 
 function Receipts() {
   const [search, setSearch] = useState('');
@@ -35,6 +36,9 @@ function Receipts() {
         <ReceiptSearch onSearch={setSearch} />
 
         <ReceiptTable receipts={displayedReceipts} />
+        <div className='flex justify-center items-center mt-2'>
+          <Pagination />
+        </div>
       </div>
     </>
   );
