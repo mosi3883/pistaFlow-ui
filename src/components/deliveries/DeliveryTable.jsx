@@ -4,11 +4,10 @@ import Button from '../../ui/Button';
 import { getCustomerName } from '../../utils/utilities';
 import { useCustomers } from '../../contexts/CustomersContext';
 
-function DeliveryTable({ showLatest = false }) {
-  const { deliveries, deleteDelivery } = useDeliveries();
+function DeliveryTable({ displayedDeliveries, showLatest = false }) {
+  const { deleteDelivery } = useDeliveries();
   const { customers } = useCustomers();
-  const sortedDeliveries = deliveries.slice().sort((a, b) => new Date(b.date) - new Date(a.date));
-  let displayedDeliveries = showLatest ? sortedDeliveries.slice(0, 5) : sortedDeliveries;
+
   function handleDelete(id) {
     //? needs toast conform
     confirm('آیا ورودی حذف شود؟') ? deleteDelivery(id) : '';

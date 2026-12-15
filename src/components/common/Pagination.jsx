@@ -2,28 +2,27 @@
 import { getPersianNumber } from '../../utils/utilities';
 import { LuChevronLeft, LuChevronRight } from 'react-icons/lu';
 
-function Pagination() {
-  const page = 14;
-  const perPage = 10;
-  const data = Array.from({ length: 153 }, (_, i) => i + 1);
+function Pagination({ handlePagination, page = 1, allCount = 0, perPage = 10 }) {
+  console.log(handlePagination, page, allCount, perPage);
+  const lastPage = Math.ceil(allCount / perPage);
 
-  const lastPage = Math.ceil(data.length / perPage);
-  if (lastPage === 1) return null;
-  // const pages = Array.from({ length: lastPage }, (_, i) => i + 1);
   return (
-    <div className='p-2 flex items-center text-sm'>
-      {page > 1 && (
-        <button className='border p-0.5 mx-2 rounded-full text-xl'>
-          <LuChevronRight />
-        </button>
-      )}
-      صفحه
-      {getPersianNumber(page)} از {getPersianNumber(lastPage)}
-      {page < lastPage && (
-        <button className='border p-0.5 mx-2 rounded-full text-xl'>
-          <LuChevronLeft />
-        </button>
-      )}
+    <div className='my-3  flex items-center justify-center text-sm'>
+      <button
+        className='border p-0.5 mx-2 rounded-full text-xl cursor-pointer hover:bg-primary hover:text-white transition-colors disabled:cursor-default disabled:opacity-0'
+        disabled={page === 1}
+        onClick={() => handlePagination(page - 1)}
+      >
+        <LuChevronRight />
+      </button>
+      صفحه {getPersianNumber(page)} از {getPersianNumber(lastPage)}
+      <button
+        className='border p-0.5 mx-2 rounded-full text-xl cursor-pointer hover:bg-primary hover:text-white transition-colors disabled:cursor-default disabled:opacity-0'
+        disabled={page === lastPage}
+        onClick={() => handlePagination(page + 1)}
+      >
+        <LuChevronLeft />
+      </button>
     </div>
   );
 }

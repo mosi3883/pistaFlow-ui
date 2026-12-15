@@ -3,12 +3,13 @@ import CustomerHeader from '../components/customers/CustomerHeader';
 import CustomerSearch from '../components/customers/CustomerSearch';
 import CustomerTable from '../components/customers/CustomerTable';
 import { useCustomers } from '../contexts/CustomersContext';
+import { usePagination } from '../components/hooks/usePagination';
+import Pagination from '../components/common/Pagination';
 
 function Customers() {
   const [search, setSearch] = useState('');
   const { customers } = useCustomers();
-
-  const displayedCustomers =
+  const searchedCustomers =
     search === ''
       ? customers
       : customers.filter(function (customer) {
@@ -18,6 +19,9 @@ function Customers() {
             .map((i) => customer.name.includes(i) || customer.phone.includes(i))
             .every(Boolean);
         });
+
+  const PER_PAGE = 10;
+  const { page, setPage, pageData: displayedCustomers } = usePagination({ data: searchedCustomers, perPage: PER_PAGE });
 
   return (
     <>
@@ -32,6 +36,7 @@ function Customers() {
         <CustomerSearch onSearch={setSearch} />
 
         <CustomerTable customers={displayedCustomers} />
+        <Pagination page={page} handlePagination={setPage} allCount={searchedCustomers.length} perPage={PER_PAGE} />
       </div>
     </>
   );

@@ -39,6 +39,10 @@ function DashboardLayout() {
   const yesterdayNetWeight = getTotalNetWeightByDate(deliveries, yesterdayDateString);
 
   const todayWeightChangePercent = getTodayWeightChangePercent(deliveries);
+
+  //
+  const sortedDeliveries = deliveries.slice().sort((a, b) => new Date(b.date) - new Date(a.date));
+  const displayedDeliveries = sortedDeliveries.slice(0, 5);
   return (
     <>
       {/* INFO BOXES */}
@@ -153,7 +157,7 @@ function DashboardLayout() {
           </div>
         </div>
         <div>
-          <DeliveryTable showLatest />
+          <DeliveryTable displayedDeliveries={displayedDeliveries} showLatest />
         </div>
       </div>
     </>

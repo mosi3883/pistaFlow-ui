@@ -6,13 +6,14 @@ import { useReceipts } from '../contexts/ReceiptsContext';
 import { getCustomerName } from '../utils/utilities';
 import { useCustomers } from '../contexts/CustomersContext';
 import Pagination from '../components/common/Pagination';
+import { usePagination } from '../components/hooks/usePagination';
 
 function Receipts() {
   const [search, setSearch] = useState('');
   const { receipts } = useReceipts();
   const { customers } = useCustomers();
 
-  const displayedReceipts =
+  const searchedReceipts =
     search === ''
       ? receipts
       : receipts.filter(function (receipt) {
@@ -22,6 +23,9 @@ function Receipts() {
             .map((i) => getCustomerName(customers, receipt.userId).includes(i))
             .every(Boolean);
         });
+
+  const PER_PAGE = 10;
+  const { page, setPage, pageData: displayedReceipts } = usePagination({ data: searchedReceipts, perPage: PER_PAGE });
 
   return (
     <>
@@ -37,7 +41,7 @@ function Receipts() {
 
         <ReceiptTable receipts={displayedReceipts} />
         <div className='flex justify-center items-center mt-2'>
-          <Pagination />
+          <Pagination page={page} handlePagination={setPage} allCount={searchedReceipts.length} perPage={PER_PAGE} />
         </div>
       </div>
     </>

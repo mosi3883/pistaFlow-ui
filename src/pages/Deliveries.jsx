@@ -1,10 +1,13 @@
+import Pagination from '../components/common/Pagination';
 import DeliveryHeader from '../components/deliveries/DeliveryHeader';
 import DeliveryTable from '../components/deliveries/DeliveryTable';
+import { usePagination } from '../components/hooks/usePagination';
 import { useDeliveries } from '../contexts/DeliveriesContext';
 
 function Deliveries() {
   const { deliveries } = useDeliveries();
-
+  const PER_PAGE = 10;
+  const { page, setPage, pageData: displayedDeliveries } = usePagination({ data: deliveries, perPage: PER_PAGE });
   return (
     <>
       <DeliveryHeader />
@@ -14,7 +17,8 @@ function Deliveries() {
           <span className='text-muted text-sm'>{deliveries.length} عدد ورودی</span>
         </div>
 
-        <DeliveryTable />
+        <DeliveryTable displayedDeliveries={displayedDeliveries} />
+        <Pagination page={page} handlePagination={setPage} allCount={deliveries.length} perPage={PER_PAGE} />
       </div>
     </>
   );
