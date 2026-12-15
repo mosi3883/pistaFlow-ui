@@ -23,6 +23,10 @@ function Customers() {
   const PER_PAGE = 10;
   const { page, setPage, pageData: displayedCustomers } = usePagination({ data: searchedCustomers, perPage: PER_PAGE });
 
+  function handleSearch(s) {
+    setSearch(s);
+    setPage(1);
+  }
   return (
     <>
       <CustomerHeader />
@@ -33,7 +37,7 @@ function Customers() {
             {displayedCustomers.length} مشتری از {customers.length}مشتری
           </span>
         </div>
-        <CustomerSearch onSearch={setSearch} />
+        <CustomerSearch onSearch={handleSearch} />
 
         <CustomerTable customers={displayedCustomers} />
         <Pagination page={page} handlePagination={setPage} allCount={searchedCustomers.length} perPage={PER_PAGE} />

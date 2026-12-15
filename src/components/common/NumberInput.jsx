@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 function NumberInput(props) {
   const { defaultValue: val, ...others } = props;
-  console.log(val, others);
+
   const [amount, setAmount] = useState(val);
   function formatNumber(value) {
     if (!value) return '';

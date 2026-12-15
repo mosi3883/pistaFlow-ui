@@ -26,7 +26,10 @@ function Receipts() {
 
   const PER_PAGE = 10;
   const { page, setPage, pageData: displayedReceipts } = usePagination({ data: searchedReceipts, perPage: PER_PAGE });
-
+  function handleSearch(s) {
+    setSearch(s);
+    setPage(1);
+  }
   return (
     <>
       <ReceiptHeader />
@@ -37,7 +40,7 @@ function Receipts() {
             {displayedReceipts.length} دریافتی از {receipts.length} دریافتی
           </span>
         </div>
-        <ReceiptSearch onSearch={setSearch} />
+        <ReceiptSearch onSearch={handleSearch} />
 
         <ReceiptTable receipts={displayedReceipts} />
         <div className='flex justify-center items-center mt-2'>

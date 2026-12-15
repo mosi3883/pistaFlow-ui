@@ -3,9 +3,8 @@ import { getPersianNumber } from '../../utils/utilities';
 import { LuChevronLeft, LuChevronRight } from 'react-icons/lu';
 
 function Pagination({ handlePagination, page = 1, allCount = 0, perPage = 10 }) {
-  console.log(handlePagination, page, allCount, perPage);
   const lastPage = Math.ceil(allCount / perPage);
-
+  if (allCount <= perPage) return;
   return (
     <div className='my-3  flex items-center justify-center text-sm'>
       <button
@@ -18,7 +17,7 @@ function Pagination({ handlePagination, page = 1, allCount = 0, perPage = 10 }) 
       صفحه {getPersianNumber(page)} از {getPersianNumber(lastPage)}
       <button
         className='border p-0.5 mx-2 rounded-full text-xl cursor-pointer hover:bg-primary hover:text-white transition-colors disabled:cursor-default disabled:opacity-0'
-        disabled={page === lastPage}
+        disabled={page >= lastPage}
         onClick={() => handlePagination(page + 1)}
       >
         <LuChevronLeft />
