@@ -9,6 +9,7 @@ import { CustomersProvider } from './contexts/CustomersContext';
 import EditDelivery from './pages/EditDelivery';
 import Receipts from './pages/Receipts';
 import { ReceiptsProvider } from './contexts/ReceiptsContext';
+import Expenses from './pages/Expenses';
 
 function App() {
   return (
@@ -23,7 +24,7 @@ function App() {
               <Route path='/deliveries/new' element={<CreateDelivery />} />
               <Route path='/deliveries/:id' element={<EditDelivery />} />
               <Route path='/receipts' element={<Receipts />} />
-              <Route path='/expenses' element={<p>هزینه‌های جانبی</p>} />
+              <Route path='/expenses' element={<Expenses />} />
               <Route path='/customer-invoices' element={<p>صورتحساب مشتریان</p>} />
               <Route path='/checks' element={<p>مدیریت چک ها</p>} />
               <Route path='/reports' element={<p>گزارش‌ها</p>} />
