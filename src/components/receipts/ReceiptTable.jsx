@@ -6,7 +6,7 @@ import ReceiptForm from './ReceiptForm';
 import NoReceipt from './NoReceipt';
 import { useReceipts } from '../../contexts/ReceiptsContext';
 import { useCustomers } from '../../contexts/CustomersContext';
-import { getCustomerName, getPersianPaymentName } from '../../utils/utilities';
+import { getCustomerName, getPersianNumber, getPersianPaymentName } from '../../utils/utilities';
 function ReceiptTable({ receipts = [] }) {
   const { deleteReceipt } = useReceipts();
   const { customers } = useCustomers();
@@ -51,7 +51,7 @@ function ReceiptTable({ receipts = [] }) {
               </td>
               <td className='px-4 py-4 text-sm text-right'>{getCustomerName(customers, receipt.userId)}</td>
               <td className='px-4 py-4 text-sm text-right'>{getPersianPaymentName(receipt.paymentMethod)}</td>
-              <td className='px-4 py-4 text-sm text-right'> {Intl.NumberFormat('fa-IR').format(receipt.amount)}</td>
+              <td className='px-4 py-4 text-sm text-right'> {getPersianNumber(receipt.amount)}</td>
               <td className='px-4 py-4 text-sm text-right'>
                 <div className='flex justify-center gap-3'>
                   <button className='p-2 cursor-pointer' onClick={() => handleEdit(receipt.id)}>

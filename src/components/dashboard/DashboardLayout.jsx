@@ -21,6 +21,7 @@ import {
   getCustomerNetWeightTotals,
   getTotalSeasonNetWeight,
   getPersianDateString,
+  getPersianNumber,
 } from '../../utils/utilities';
 import { useDeliveries } from '../../contexts/DeliveriesContext';
 import { useCustomers } from '../../contexts/CustomersContext';
@@ -55,9 +56,7 @@ function DashboardLayout() {
           <div>
             <p className='text-muted text-base'>وزن خالص ورودی امروز</p>
             <div className='mt-2  flex items-center justify-between'>
-              <div className='font-bold text-heading text-2xl'>
-                {Intl.NumberFormat('fa-IR').format(todayNetWeight)} کیلوگرم
-              </div>
+              <div className='font-bold text-heading text-2xl'>{getPersianNumber(todayNetWeight)} کیلوگرم</div>
               {todayWeightChangePercent !== null && (
                 <div className=' flex flex-col justify-center items-center text-xs'>
                   <div
@@ -68,7 +67,7 @@ function DashboardLayout() {
                     }
                   >
                     {todayWeightChangePercent > 0 ? <LuArrowUp /> : <LuArrowDown />}{' '}
-                    {Intl.NumberFormat('fa-IR').format(todayWeightChangePercent)}%
+                    {getPersianNumber(todayWeightChangePercent)}%
                   </div>
                   <div>نسبت به دیروز</div>
                 </div>
@@ -85,9 +84,7 @@ function DashboardLayout() {
 
           <div>
             <p className='text-muted text-base'>وزن خالص ورودی دیروز</p>
-            <div className='font-bold text-heading text-2xl'>
-              {Intl.NumberFormat('fa-IR').format(yesterdayNetWeight)} کیلوگرم
-            </div>
+            <div className='font-bold text-heading text-2xl'>{getPersianNumber(yesterdayNetWeight)} کیلوگرم</div>
             <p className='mt-2 text-muted text-xs'>در تاریخ {getPersianDateString(yesterdayDate)}</p>
           </div>
         </div>
@@ -99,9 +96,7 @@ function DashboardLayout() {
 
           <div>
             <p className='text-muted text-base'>مجموع ورودی فصل</p>
-            <p className='mt-2 font-bold text-heading text-2xl'>
-              {Intl.NumberFormat('fa-IR').format(totalSeasonNetWeight)} کیلوگرم
-            </p>
+            <p className='mt-2 font-bold text-heading text-2xl'>{getPersianNumber(totalSeasonNetWeight)} کیلوگرم</p>
             <p className='mt-2 text-muted text-xs'>از ابتدای فصل تا امروز</p>
           </div>
         </div>
@@ -135,13 +130,11 @@ function DashboardLayout() {
                 key={customer.userId}
               >
                 <div className='flex justify-center items-center bg-primary text-white w-8 rounded-lg'>
-                  {new Intl.NumberFormat('fa-IR').format(index + 1)}
+                  {new getPersianNumber(index + 1)}
                 </div>
                 <div className='p-1'>{customer.customerName}</div>
                 <div className='p-1 mr-auto flex gap-1.5'>
-                  <span className='text-lg'>
-                    {new Intl.NumberFormat('fa-IR').format(customer.totalSeasonNetWeight)}
-                  </span>
+                  <span className='text-lg'>{new getPersianNumber(customer.totalSeasonNetWeight)}</span>
                   <span>کیلوگرم</span>
                 </div>
               </div>

@@ -3,10 +3,14 @@ import { getCustomerName } from '../utils/utilities';
 import { useCustomers } from '../contexts/CustomersContext';
 import { usePagination } from '../components/hooks/usePagination';
 import Pagination from '../components/common/Pagination';
+import ExpenseHeader from '../components/expenses/ExpenseHeader';
+import ExpenseSearch from '../components/expenses/ExpenseSearch';
+import ExpenseTable from '../components/expenses/ExpenseTable';
+import { useExpenses } from '../contexts/ExpensesContext';
 
 function Expenses() {
   const [search, setSearch] = useState('');
-  const { expenses } = []; // useExpenses()
+  const { expenses } = useExpenses();
   const { customers } = useCustomers();
 
   const searchedExpenses =
@@ -31,9 +35,9 @@ function Expenses() {
       <ExpenseHeader />
       <div className='bg-white  border border-border rounded-xl  overflow-hidden'>
         <div className='flex justify-between items-center p-5 border-slate-100 border-b'>
-          <h3 className='font-semibold text-heading'>لیست دریافتی‌ها</h3>
+          <h3 className='font-semibold text-heading'>لیست هزینه‌ها</h3>
           <span className='text-muted text-sm'>
-            {displayedExpenses.length} دریافتی از {expenses.length} دریافتی
+            {displayedExpenses.length} هزینه از {expenses.length} هزینه
           </span>
         </div>
         <ExpenseSearch onSearch={handleSearch} />

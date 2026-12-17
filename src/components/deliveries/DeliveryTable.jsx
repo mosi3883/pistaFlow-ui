@@ -1,7 +1,7 @@
 import { LuPencil, LuTrash2 } from 'react-icons/lu';
 import { useDeliveries } from '../../contexts/DeliveriesContext';
 import Button from '../../ui/Button';
-import { getCustomerName } from '../../utils/utilities';
+import { getCustomerName, getPersianNumber } from '../../utils/utilities';
 import { useCustomers } from '../../contexts/CustomersContext';
 
 function DeliveryTable({ displayedDeliveries, showLatest = false }) {
@@ -49,17 +49,15 @@ function DeliveryTable({ displayedDeliveries, showLatest = false }) {
                 ''
               ) : (
                 <>
+                  <td className='px-4 py-4 text-sm text-right'>{getPersianNumber(delivery.grossWeight)}</td>
                   <td className='px-4 py-4 text-sm text-right'>
-                    {Intl.NumberFormat('fa-IR').format(delivery.grossWeight)}
-                  </td>
-                  <td className='px-4 py-4 text-sm text-right'>
-                    {delivery.tareWeight != null ? Intl.NumberFormat('fa-IR').format(delivery.tareWeight) : '-'}
+                    {delivery.tareWeight != null ? getPersianNumber(delivery.tareWeight) : '-'}
                   </td>
                 </>
               )}
               <td className='px-4 py-4 text-sm text-right'>
                 {' '}
-                {delivery.tareWeight != null ? Intl.NumberFormat('fa-IR').format(delivery.netWeight) : '-'}
+                {delivery.tareWeight != null ? getPersianNumber(delivery.netWeight) : '-'}
               </td>
               {showLatest ? (
                 ''
