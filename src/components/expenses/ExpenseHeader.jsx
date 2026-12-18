@@ -17,7 +17,7 @@ function ExpenseHeader() {
       <Button variant='primary' onClick={() => setIsModalOpen(true)}>
         + هزینه جدید
       </Button>
-      <Modal isOpen={isModalOpen} handleClose={handleClose} className='max-w-md'>
+      <Modal isOpen={isModalOpen} handleClose={handleClose} className='max-w-lg'>
         <h3 className='mb-4 font-semibold text-heading'>افزودن هزینه</h3>
         <ExpenseForm handleClose={handleClose} />
       </Modal>

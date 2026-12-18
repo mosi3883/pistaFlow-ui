@@ -44,6 +44,7 @@ function DashboardLayout() {
   //
   const sortedDeliveries = deliveries.slice().sort((a, b) => new Date(b.date) - new Date(a.date));
   const displayedDeliveries = sortedDeliveries.slice(0, 5);
+
   return (
     <>
       {/* INFO BOXES */}
@@ -130,11 +131,11 @@ function DashboardLayout() {
                 key={customer.userId}
               >
                 <div className='flex justify-center items-center bg-primary text-white w-8 rounded-lg'>
-                  {new getPersianNumber(index + 1)}
+                  {getPersianNumber(index + 1)}
                 </div>
                 <div className='p-1'>{customer.customerName}</div>
                 <div className='p-1 mr-auto flex gap-1.5'>
-                  <span className='text-lg'>{new getPersianNumber(customer.totalSeasonNetWeight)}</span>
+                  <span className='text-lg'>{getPersianNumber(customer.totalSeasonNetWeight)}</span>
                   <span>کیلوگرم</span>
                 </div>
               </div>
