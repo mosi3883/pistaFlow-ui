@@ -20,10 +20,10 @@ function Expenses() {
           return search
             .trim()
             .split(/\s+/)
-            .map((i) => getCustomerName(customers, expense.userId).includes(i))
+            .map((i) => getCustomerName(customers, expense.customerId).includes(i) || expense.title.includes(i))
             .every(Boolean);
         });
-
+  console.log(search, searchedExpenses);
   const PER_PAGE = 10;
   const { page, setPage, pageData: displayedExpenses } = usePagination({ data: searchedExpenses, perPage: PER_PAGE });
   function handleSearch(s) {
