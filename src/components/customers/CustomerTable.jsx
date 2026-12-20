@@ -50,10 +50,10 @@ function CustomerTable({ customers = [] }) {
               </td>
               <td className='px-4 py-4 text-sm text-right'>
                 <div className='flex justify-center gap-3'>
-                  <button className='p-2 cursor-pointer' onClick={() => handleEdit(customer.id)}>
+                  <button className='p-2 cursor-pointer' onClick={() => handleEdit(customer.id)} title='ویرایش'>
                     <LuPencil size={20} />
                   </button>
-                  <button className='p-2 cursor-pointer' onClick={() => handleDelete(customer.id)}>
+                  <button className='p-2 cursor-pointer' onClick={() => handleDelete(customer.id)} title='حذف'>
                     <LuTrash2 size={20} className='text-red-700 hover:text-red-500 transition-colors duration-150' />
                   </button>
                 </div>

@@ -70,10 +70,11 @@ function DeliveryTable({ displayedDeliveries, showLatest = false }) {
                       variant='basic'
                       size='basic'
                       className='p-2 cursor-pointer'
+                      title='ویرایش'
                     >
                       <LuPencil size={20} />
                     </Button>
-                    <button className='p-2 cursor-pointer' onClick={() => handleDelete(delivery.id)}>
+                    <button className='p-2 cursor-pointer' onClick={() => handleDelete(delivery.id)} title='حذف'>
                       <LuTrash2 size={20} className='text-red-700 hover:text-red-500 transition-colors duration-150' />
                     </button>
                   </div>

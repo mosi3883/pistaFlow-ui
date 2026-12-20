@@ -54,10 +54,10 @@ function ReceiptTable({ receipts = [] }) {
               <td className='px-4 py-4 text-sm text-right'> {getPersianNumber(receipt.amount)}</td>
               <td className='px-4 py-4 text-sm text-right'>
                 <div className='flex justify-center gap-3'>
-                  <button className='p-2 cursor-pointer' onClick={() => handleEdit(receipt.id)}>
+                  <button className='p-2 cursor-pointer' onClick={() => handleEdit(receipt.id)} title='ویرایش'>
                     <LuPencil size={20} />
                   </button>
-                  <button className='p-2 cursor-pointer' onClick={() => handleDelete(receipt.id)}>
+                  <button className='p-2 cursor-pointer' onClick={() => handleDelete(receipt.id)} title='حذف'>
                     <LuTrash2 size={20} className='text-red-700 hover:text-red-500 transition-colors duration-150' />
                   </button>
                 </div>

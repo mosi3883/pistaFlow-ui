@@ -30,10 +30,11 @@ function ExpenseForm({ handleClose, editMode = false, expense = {} }) {
     Number.isFinite(Number(unitPrice));
 
   const totalPrice = hasBothWeights ? Number(quantity) * Number(unitPrice) : null;
-  console.log(quantity, unitPrice, totalPrice);
+  // console.log(quantity, unitPrice, totalPrice);
   function onSubmit(data) {
+    const newExpense = { ...data, totalPrice };
     if (editMode) {
-      updateExpense(expense.id, data);
+      updateExpense(expense.id, newExpense);
       // onsuccess show 'هزینه با موفقیت بروز شد'
       toast.success('هزینه با موفقیت بروز شد', {
         transition: Slide,
@@ -45,7 +46,7 @@ function ExpenseForm({ handleClose, editMode = false, expense = {} }) {
       // on error show 'خطا در ویرایش هزینه'
       //toast.error('خطا در ویرایش هزینه');
     } else {
-      addExpense(data);
+      addExpense(newExpense);
       // onsuccess show 'هزینه با موفقیت اضافه شد'
       toast.success('هزینه با موفقیت اضافه شد', {
         transition: Slide,
@@ -150,11 +151,6 @@ function ExpenseForm({ handleClose, editMode = false, expense = {} }) {
             autoComplete='off'
             {...register('unitPrice', {
               valueAsNumber: true,
-              validate: (value) => {
-                if (value == null || Number.isNaN(value)) return true;
-
-                return false;
-              },
             })}
             min='0'
           />
