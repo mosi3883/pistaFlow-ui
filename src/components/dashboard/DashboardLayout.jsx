@@ -28,7 +28,7 @@ import { useCustomers } from '../../contexts/CustomersContext';
 function DashboardLayout() {
   const { deliveries } = useDeliveries();
   const { customers } = useCustomers();
-  // calculate top 5 users by input
+  // calculate top 5 customers by input
   const customerNetWeightTotals = getCustomerNetWeightTotals(customers, deliveries);
   const topFiveCustomersByNetWeight = customerNetWeightTotals
     .slice()
@@ -128,7 +128,7 @@ function DashboardLayout() {
             {topFiveCustomersByNetWeight.map((customer, index) => (
               <div
                 className='bg-gray-50 rounded-md overflow-hidden px-2 py-1 text-black flex w-full gap-2'
-                key={customer.userId}
+                key={customer.customerId}
               >
                 <div className='flex justify-center items-center bg-primary text-white w-8 rounded-lg'>
                   {getPersianNumber(index + 1)}

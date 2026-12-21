@@ -20,7 +20,7 @@ function Receipts() {
           return search
             .trim()
             .split(/\s+/)
-            .map((i) => getCustomerName(customers, receipt.userId).includes(i))
+            .map((i) => getCustomerName(customers, receipt.customerId).includes(i))
             .every(Boolean);
         });
 

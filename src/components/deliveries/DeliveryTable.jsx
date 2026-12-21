@@ -43,7 +43,7 @@ function DeliveryTable({ displayedDeliveries, showLatest = false }) {
                 {Intl.DateTimeFormat('fa-IR', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(delivery.date))}
               </td>
               <td className='px-4 py-4 text-sm text-right'>{delivery.code}</td>
-              <td className='px-4 py-4 text-sm text-right'>{getCustomerName(customers, delivery.userId)}</td>
+              <td className='px-4 py-4 text-sm text-right'>{getCustomerName(customers, delivery.customerId)}</td>
               <td className='px-4 py-4 text-sm text-right'>{delivery.pistaType}</td>
               {showLatest ? (
                 ''

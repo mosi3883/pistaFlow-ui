@@ -11,6 +11,7 @@ import Receipts from './pages/Receipts';
 import { ReceiptsProvider } from './contexts/ReceiptsContext';
 import Expenses from './pages/Expenses';
 import { ExpensesProvider } from './contexts/ExpensesContext';
+import CustomerInvoices from './pages/CustomerInvoices';
 
 function App() {
   return (
@@ -27,7 +28,7 @@ function App() {
                 <Route path='/deliveries/:id' element={<EditDelivery />} />
                 <Route path='/receipts' element={<Receipts />} />
                 <Route path='/expenses' element={<Expenses />} />
-                <Route path='/customer-invoices' element={<p>صورتحساب مشتریان</p>} />
+                <Route path='/customer-invoices' element={<CustomerInvoices />} />
                 <Route path='/checks' element={<p>مدیریت چک ها</p>} />
                 <Route path='/reports' element={<p>گزارش‌ها</p>} />
                 <Route path='/settings' element={<p>تنظیمات</p>} />

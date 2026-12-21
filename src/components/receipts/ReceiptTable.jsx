@@ -30,7 +30,7 @@ function ReceiptTable({ receipts = [] }) {
     return <NoReceipt message='دریافتی وجود ندارد' />;
   }
 
-  //{ id: 31, userId: 31, amount: 14500000, date: '2026-11-25', paymentMethod: 'cash', description: '' }
+  //{ id: 31, customerId: 31, amount: 14500000, date: '2026-11-25', paymentMethod: 'cash', description: '' }
   return (
     <>
       <table className='w-full'>
@@ -49,7 +49,7 @@ function ReceiptTable({ receipts = [] }) {
               <td className='px-4 py-4 text-sm text-right'>
                 {Intl.DateTimeFormat('fa-IR', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(receipt.date))}
               </td>
-              <td className='px-4 py-4 text-sm text-right'>{getCustomerName(customers, receipt.userId)}</td>
+              <td className='px-4 py-4 text-sm text-right'>{getCustomerName(customers, receipt.customerId)}</td>
               <td className='px-4 py-4 text-sm text-right'>{getPersianPaymentName(receipt.paymentMethod)}</td>
               <td className='px-4 py-4 text-sm text-right'> {getPersianNumber(receipt.amount)}</td>
               <td className='px-4 py-4 text-sm text-right'>

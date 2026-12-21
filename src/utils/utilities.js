@@ -15,8 +15,8 @@ export function getDeliveriesByDate(deliveries, dateString = todayDateString) {
   return deliveries.filter((delivery) => delivery.date === dateString);
 }
 
-// export function getCustomerdeliveries(userId) {
-//   return deliveries.filter((e) => (e.userId = userId));
+// export function getCustomerdeliveries(customerId) {
+//   return deliveries.filter((e) => (e.customerId = customerId));
 // }
 export function getTotalSeasonNetWeight(deliveries) {
   return deliveries.reduce((acc, delivery) => acc + (delivery.netWeight ?? 0), 0);
@@ -29,18 +29,18 @@ export function getTotalNetWeightByDate(deliveries, dateString) {
 export function getCustomerNetWeightTotals(customers, deliveries) {
   return Object.values(
     deliveries.reduce((acc, delivery) => {
-      const { userId, netWeight } = delivery;
-      const customerName = getCustomerName(customers, userId);
+      const { customerId, netWeight } = delivery;
+      const customerName = getCustomerName(customers, customerId);
 
-      if (!acc[userId]) {
-        acc[userId] = {
-          userId,
+      if (!acc[customerId]) {
+        acc[customerId] = {
+          customerId,
           customerName,
           totalSeasonNetWeight: 0,
         };
       }
 
-      acc[userId].totalSeasonNetWeight += netWeight ?? 0;
+      acc[customerId].totalSeasonNetWeight += netWeight ?? 0;
 
       return acc;
     }, {}),

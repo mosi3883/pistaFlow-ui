@@ -1,6 +1,6 @@
 import { LuUserRound } from 'react-icons/lu';
 
-function SelectCustomer({ customers, registration, error }) {
+function SelectCustomer({ customers = [], registration, error }) {
   return (
     <>
       <label htmlFor='customer' className='flex items-center gap-0.5 font-semibold text-base'>

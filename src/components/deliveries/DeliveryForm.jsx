@@ -112,8 +112,8 @@ function DeliveryForm({ editMode = false, delivery = {} }) {
         <div className='flex flex-col gap-2 mb-4'>
           <SelectCustomer
             customers={customers}
-            registration={register('userId', { required: 'مشتری رو انتخاب کنید', valueAsNumber: true })}
-            error={errors.userId}
+            registration={register('customerId', { required: 'مشتری رو انتخاب کنید', valueAsNumber: true })}
+            error={errors.customerId}
           />
         </div>
 
