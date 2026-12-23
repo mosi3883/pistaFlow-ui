@@ -9,7 +9,7 @@ function CustomerInvoices() {
   const [hasDetail, setHasDetail] = useState(false);
   function onFormSubmit(data) {
     setCustomerId(+data.customerId);
-    setHasDetail(true); //! need fix
+    setHasDetail(false); //! need fix
   }
   return (
     <>

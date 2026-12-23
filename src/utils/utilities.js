@@ -46,6 +46,12 @@ export function getCustomerNetWeightTotals(customers, deliveries) {
     }, {}),
   );
 }
+
+export function getDeliveriesByCustomer(deliveries, customerId) {
+  return deliveries
+    .filter((delivery) => delivery.customerId === customerId)
+    .reduce((acc, cur) => acc + cur.netWeight, 0);
+}
 export const paymentMethods = [
   { id: 1, name: 'card', persianName: 'کارتخوان' },
   { id: 2, name: 'transfer', persianName: 'واریزی' },
