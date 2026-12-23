@@ -187,7 +187,7 @@ const ExpensesContext = createContext(null);
 
 export function ExpensesProvider({ children }) {
   const [expenses, setExpenses] = useState(initExpenses);
-  console.log('expenses', expenses);
+
   function addExpense(expense) {
     setExpenses((prevExpenses) => {
       const nextId = Math.max(0, ...prevExpenses.map((c) => c.id)) + 1;
