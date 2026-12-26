@@ -1,4 +1,4 @@
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import SelectCustomer from '../common/SelectCustomer';
 import { useCustomers } from '../../contexts/CustomersContext';
 import Button from '../../ui/Button';
@@ -7,8 +7,10 @@ function InvoiceForm({ onFormSubmit }) {
     register,
     formState: { errors },
     handleSubmit,
+    control,
   } = useForm();
   const { customers } = useCustomers();
+  const customerId = useWatch({ control, name: 'customerId' });
 
   return (
     <form onSubmit={handleSubmit(onFormSubmit)}>
@@ -21,9 +23,12 @@ function InvoiceForm({ onFormSubmit }) {
             size='sm'
           />
         </div>
-
-        <div className='flex gap-2 mt-2'>
-          <Button type='submit' variant='primary' size='sm'>
+        <div className='flex gap-1 items-center'>
+          <input type='checkbox' {...register('detail')} id='detail' />
+          <label htmlFor='detail'>جزئیات</label>
+        </div>
+        <div className='flex gap-2'>
+          <Button type='submit' variant='primary' size='sm' disabled={customerId < 1}>
             نمایش صورتحساب
           </Button>
         </div>

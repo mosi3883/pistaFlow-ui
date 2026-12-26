@@ -17,10 +17,11 @@ function Button({
     basic: '',
   };
   const sizes = {
-    sm: 'h-8 px-2 rounded-md text-sm',
+    sm: 'py-1 px-1 rounded-md text-sm',
     md: 'h-10 px-4 rounded-lg text-sm',
     basic: '',
   };
+
   if (model === 'link') {
     return (
       <Link
@@ -37,7 +38,7 @@ function Button({
     <button
       onClick={onClick}
       type={type}
-      className={`flex justify-center items-center transition-colors duration-150 cursor-pointer ${variants[variant]} ${sizes[size]} ${className}`}
+      className={`flex justify-center items-center transition-colors duration-150 cursor-pointer ${variants[variant]} ${sizes[size]} ${className} disabled:cursor-not-allowed disabled:bg-gray-500 disabled:text-white`}
       {...props}
     >
       {children}

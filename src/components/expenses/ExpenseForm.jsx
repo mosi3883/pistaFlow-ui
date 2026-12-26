@@ -30,7 +30,7 @@ function ExpenseForm({ handleClose, editMode = false, expense = {} }) {
     Number.isFinite(Number(unitPrice));
 
   const totalPrice = hasBothWeights ? Number(quantity) * Number(unitPrice) : null;
-  // console.log(quantity, unitPrice, totalPrice);
+
   function onSubmit(data) {
     const newExpense = { ...data, totalPrice };
     if (editMode) {

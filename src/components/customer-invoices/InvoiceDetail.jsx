@@ -9,11 +9,11 @@ function InvoiceDetail({ customerId, hasDetail = false }) {
   const customerDeliveries = deliveries.filter((delivery) => delivery.customerId === customerId);
   //!  check if all customerDeliveries having tareWeight
   const customerExpenses = expenses.filter((expense) => expense.customerId === customerId);
-  console.log(customerDeliveries, customerExpenses);
+
   const displayedDeliveries = hasDetail
     ? customerDeliveries
     : [{ netWeight: getDeliveriesByCustomer(deliveries, customerId) }];
-  console.log(displayedDeliveries);
+
   const customerDeliveryPrice = 12000;
   return (
     <>

@@ -9,7 +9,7 @@ function CustomerInvoices() {
   const [hasDetail, setHasDetail] = useState(false);
   function onFormSubmit(data) {
     setCustomerId(+data.customerId);
-    setHasDetail(false); //! need fix
+    setHasDetail(data.detail);
   }
   return (
     <>
@@ -18,7 +18,7 @@ function CustomerInvoices() {
         <InvoiceForm onFormSubmit={onFormSubmit} />
       </div>
 
-      {customerId && (
+      {customerId > 0 && (
         <div className='bg-white mx-auto px-3 mt-4 py-4 border border-border rounded-xl  overflow-hidden'>
           <InvoiceDetail customerId={customerId} hasDetail={hasDetail} />
         </div>
